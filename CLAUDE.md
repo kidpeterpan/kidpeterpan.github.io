@@ -42,7 +42,7 @@ The mini-app rules at the end of the file still read the old token names (`--gre
 - Structured facts live in front matter: `version`, `cta`, `cta_kind`, `repo_url`, `requirements`, `steps`, `notice`, `faq`, `route_from`/`route_to`, `hero_image`, `seo_title`, and so on. See `specs/006-portfolio-redesign/data-model.md`.
 - Prose sections (`## The problem`, `## How it works`, …) live in the body.
 - A release is a one-line edit to `version`. The buttons point at "latest" pages, never at version-named files.
-- The homepage lists every `project` page by `params.order`. Leaf bundles are not sections, so the header nav is written by hand in `layouts/partials/nav-links.html`.
+- The homepage lists every `project` page by `params.order`. Leaf bundles are not sections, so the nav is written by hand in `layouts/partials/nav-links.html`. The header has one link per kind (Apps goes to `#apps` on the homepage, Mini apps, Games); the footer also names the products and GitHub.
 
 **Games** are leaf bundles in `content/games/<slug>/`, rendered by `layouts/games/{list,single}.html`; `partials/game-list.html` draws the rows on `/games/` and on the homepage.
 - The game itself is a finished build in `static/games/<slug>/play/`, copied in from its own project. Never edit it here. It must use relative paths (`vite build --base ./`), and an update replaces the whole folder.

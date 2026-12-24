@@ -15,7 +15,7 @@
     {{ range sort (where hugo.Sites.Default.RegularPages "Layout" "project") "Params.order" }}
       {{ range where .AllTranslations "Language.Lang" site.Language.Lang }}{{ $products = $products | append . }}{{ end }}
     {{ end }}
-    <div class="product-rows reveal d2">
+    <div class="product-rows reveal d2" id="apps">
       {{ range $index, $product := $products }}
         {{ $facts := partial "product-params.html" . }}
         {{ $winID := printf "win-%s" .File.ContentBaseName }}

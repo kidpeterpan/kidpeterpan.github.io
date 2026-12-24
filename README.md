@@ -81,7 +81,7 @@ Change `version` in the product's front matter. That is the only place the versi
 1. Create `content/<slug>/index.md` with `layout = 'project'` and the fields listed in `specs/006-portfolio-redesign/data-model.md`.
 2. Copy its screenshots into the same folder. Never link to images on another site.
 3. Set `order` to place it on the homepage. It appears there and gets its own page automatically.
-4. Add it to the header links in `layouts/partials/nav-links.html`.
+4. Add it to the footer links in `layouts/partials/nav-links.html`. The header only links to the kinds of things: Apps, Mini apps and Games.
 
 ### Screenshots in the body
 

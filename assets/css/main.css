@@ -216,8 +216,8 @@ h1, h2, h3 {
 .site-nav a:hover,
 .nav-mobile nav a:hover { background: color-mix(in srgb, var(--face) 88%, var(--hi)); }
 
-.site-nav a[aria-current="page"],
-.nav-mobile nav a[aria-current="page"] {
+.site-nav a:is([aria-current="page"], [aria-current="true"]),
+.nav-mobile nav a:is([aria-current="page"], [aria-current="true"]) {
   border-color: var(--sh) var(--hi) var(--hi) var(--sh);
   font-weight: 700;
 }
@@ -328,12 +328,6 @@ h1, h2, h3 {
   border-color: var(--hi) var(--sh) var(--sh) var(--hi);
   outline: 1px solid var(--edge);
   box-shadow: var(--shadow-hard);
-}
-
-/* Five links fit beside the brand on one row from here up, a little closer together. */
-@media (max-width: 1240px) {
-  .site-nav { gap: 5px; }
-  .site-nav a { padding: 6px 8px; }
 }
 
 @media (max-width: 900px) {
@@ -842,6 +836,7 @@ html:not([data-theme="dark"]) .shot-dark { display: none; }
 }
 
 .product-rows {
+  scroll-margin-top: 88px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -1942,8 +1937,8 @@ html[lang|="ko"] body { line-height: 1.7; word-break: keep-all; overflow-wrap: b
     color: HighlightText;
   }
 
-  .site-nav a[aria-current="page"],
-  .nav-mobile nav a[aria-current="page"],
+  .site-nav a:is([aria-current="page"], [aria-current="true"]),
+  .nav-mobile nav a:is([aria-current="page"], [aria-current="true"]),
   .lang-menu span[aria-current="true"] {
     text-decoration: underline;
     border-width: 4px;

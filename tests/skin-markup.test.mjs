@@ -20,7 +20,10 @@ test('shell: skip link, front panel, palette toggle, status bar', () => {
   assert.equal(count(html, /<header\b/), 1);
   const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
   assert.match(header, cls('site-header'));
-  for (const label of ['open-mtp-client', 'Inkbound', 'Mini apps', 'Games', 'GitHub']) assert.ok(header.includes(label), `nav lacks ${label}`);
+  const links = (nav) => [...nav.matchAll(/<a\b[^>]*>([^<]*)<\/a>/g)].map((m) => m[1]);
+  const menu = header.match(new RegExp(`<nav class=${q}site-nav[\\s\\S]*?</nav>`))[0];
+  assert.deepEqual(links(menu), ['Apps', 'Mini apps', 'Games'], 'the header has one link per kind of thing');
+  assert.match(html, new RegExp(`id=${q}apps${q}[\\s>]`), 'the Apps link needs its target on the homepage');
   const toggle = header.match(/<button\b[^>]*theme-toggle[\s\S]*?<\/button>/);
   assert.ok(toggle, 'no theme toggle');
   assert.match(toggle[0], new RegExp(`aria-pressed=${q}false${q}`));
@@ -29,6 +32,7 @@ test('shell: skip link, front panel, palette toggle, status bar', () => {
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   assert.match(footer, cls('status-bar'));
   assert.ok(footer.includes('Free and open source.'));
+  for (const label of ['open-mtp-client', 'Inkbound', 'Mini apps', 'Games', 'GitHub']) assert.ok(footer.includes(label), `footer lacks ${label}`);
   assert.ok(footer.includes('Buy me a coffee'));
 });
 

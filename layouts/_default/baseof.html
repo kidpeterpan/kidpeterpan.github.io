@@ -38,12 +38,12 @@
         <a href="{{ "/" | relLangURL }}" class="brand">kidpeterpan<i>:~$</i></a>
         <div class="header-right">
           <nav class="site-nav" aria-label="{{ i18n "nav_main_label" }}">
-            {{ partial "nav-links.html" . }}
+            {{ partial "nav-links.html" (dict "page" .) }}
           </nav>
           <details class="nav-mobile">
             <summary class="icon-btn" aria-label="{{ i18n "menu_label" }}">☰</summary>
             <nav aria-label="{{ i18n "nav_main_label" }}">
-              {{ partial "nav-links.html" . }}
+              {{ partial "nav-links.html" (dict "page" .) }}
             </nav>
           </details>
           {{ partial "lang-switch.html" . }}
@@ -61,7 +61,7 @@
       <div class="wrap">
         <p>{{ i18n "footer_line" (dict "year" now.Year) }}</p>
         <nav aria-label="{{ i18n "nav_footer_label" }}">
-          {{ partial "nav-links.html" . }}
+          {{ partial "nav-links.html" (dict "page" . "full" true) }}
           <a href="{{ site.Params.coffee }}">{{ i18n "coffee_link" }}</a>
         </nav>
       </div>

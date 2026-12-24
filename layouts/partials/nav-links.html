@@ -1,12 +1,26 @@
-{{- $currentPath := .RelPermalink -}}
-{{- $links := slice
-  (dict "label" "open-mtp-client" "url" ("/open-mtp-client/" | relLangURL))
-  (dict "label" "Inkbound" "url" ("/inkbound/" | relLangURL))
-  (dict "label" (i18n "nav_mini_apps") "url" ("/apps/" | relURL) "english" true)
-  (dict "label" (i18n "nav_games") "url" ("/games/" | relURL) "english" true)
-  (dict "label" "GitHub" "url" site.Params.github)
+{{- /*
+  The site's links. The header has one link per kind of thing, so it stays short as things are
+  added; the footer ("full") also names the products and GitHub.
+  Usage: partial "nav-links.html" (dict "page" . "full" true)
+*/ -}}
+{{- $page := .page -}}
+{{- $section := $page.Section -}}
+{{- if eq $page.Layout "project" }}{{ $section = "products" }}{{ end -}}
+{{- $links := slice -}}
+{{- if .full -}}
+  {{- $links = $links | append
+    (dict "label" "open-mtp-client" "url" ("/open-mtp-client/" | relLangURL))
+    (dict "label" "Inkbound" "url" ("/inkbound/" | relLangURL))
+  -}}
+{{- else -}}
+  {{- $links = $links | append (dict "label" (i18n "nav_apps") "url" ("/#apps" | relLangURL) "section" "products") -}}
+{{- end -}}
+{{- $links = $links | append
+  (dict "label" (i18n "nav_mini_apps") "url" ("/apps/" | relURL) "section" "apps" "english" true)
+  (dict "label" (i18n "nav_games") "url" ("/games/" | relURL) "section" "games" "english" true)
 -}}
+{{- if .full }}{{ $links = $links | append (dict "label" "GitHub" "url" site.Params.github) }}{{ end -}}
 {{- $defaultLocale := hugo.Sites.Default.Language.Locale -}}
 {{- range $links }}
-  <a href="{{ .url }}"{{ if eq .url $currentPath }} aria-current="page"{{ end }}{{ if and .english (ne site.Language.Locale $defaultLocale) }} lang="{{ $defaultLocale }}"{{ end }}>{{ .label }}</a>
+  <a href="{{ .url }}"{{ if eq .url $page.RelPermalink }} aria-current="page"{{ else if and .section (eq .section $section) }} aria-current="true"{{ end }}{{ if and .english (ne site.Language.Locale $defaultLocale) }} lang="{{ $defaultLocale }}"{{ end }}>{{ .label }}</a>
 {{- end }}
