@@ -40,15 +40,14 @@
           <nav class="site-nav" aria-label="{{ i18n "nav_main_label" }}">
             {{ partial "nav-links.html" (dict "page" .) }}
           </nav>
-          <details class="nav-mobile">
+          <details class="nav-mobile" name="header-menu">
             <summary class="icon-btn" aria-label="{{ i18n "menu_label" }}">☰</summary>
             <nav aria-label="{{ i18n "nav_main_label" }}">
               {{ partial "nav-links.html" (dict "page" .) }}
             </nav>
           </details>
-          {{ partial "lang-switch.html" . }}
-          <button class="btn-ghost theme-toggle" type="button" aria-pressed="false" data-pal-light="{{ i18n "palette_default" }}" data-pal-dark="{{ i18n "palette_midnight" }}">{{ i18n "palette_label" }} <span class="pal-name">{{ i18n "palette_default" }}</span></button>
           <a href="{{ site.Params.coffee }}" class="icon-btn" aria-label="{{ i18n "coffee_aria" }}">☕</a>
+          {{ partial "settings-menu.html" . }}
         </div>
       </div>
     </header>

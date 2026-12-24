@@ -33,4 +33,17 @@
       setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
     });
   });
+
+  // The header's menus close on a click elsewhere and on Escape, which gives the focus back.
+  function openMenu() { return document.querySelector('.site-header details[open]'); }
+  document.addEventListener('click', function (event) {
+    var menu = openMenu();
+    if (menu && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    var menu = openMenu();
+    if (event.key !== 'Escape' || !menu) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
 })();

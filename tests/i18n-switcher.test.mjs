@@ -55,22 +55,27 @@ test('palette names come from i18n, not from theme.js', () => {
   }
 });
 
-test('language switcher controls are at least 44px, with a focus ring', () => {
+test('settings controls are at least 44px, with a focus ring', () => {
   const css = read('assets/css/main.css');
   const rules = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
-  for (const sel of ['.lang-switch summary', '.lang-menu a']) {
-    const sized = rules.filter((r) => r.sel.split(',').map((x) => x.trim()).includes(sel) && /min-height:\s*44px/.test(r.body));
-    assert.ok(sized.length, `${sel}: no rule with min-height: 44px`);
+  for (const sel of ['.icon-btn', '.lang-menu a']) {
+    const sized = rules.filter((r) => r.sel.split(',').map((x) => x.trim()).includes(sel) && /height:\s*44px/.test(r.body));
+    assert.ok(sized.length, `${sel}: no rule with a height of 44px`);
   }
-  assert.match(css, /\.lang-switch summary:focus-visible\s*\{[^}]*3px solid var\(--accent\)/);
+  assert.match(css, /\.icon-btn:focus-visible\s*\{[^}]*3px solid var\(--accent\)/);
   assert.match(css, /\.lang-menu a:focus-visible\s*\{[^}]*3px solid var\(--accent\)/);
 });
 
-test('the switcher is a disclosure showing the current language, so the header stays one row', () => {
-  const html = page('/ja/');
-  const nav = (html.match(/<nav\b[^>]*\blang-switch\b[\s\S]*?<\/nav>/) || [''])[0];
-  assert.match(nav, /<details\b/, 'the switcher must be a <details>');
-  assert.match(nav, /<summary\b[^>]*>\s*日本語\s*<\/summary>/, 'the summary names the current language');
+test('the settings menu is the last thing in the header and holds the languages and the palette', () => {
+  for (const { lang } of languages()) {
+    const html = page(`${prefix(lang)}/`);
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+    const menu = (header.match(new RegExp(`<details class=${q}settings${q}[\\s\\S]*?</details>`)) || [''])[0];
+    assert.match(menu, new RegExp(`<summary\\b[^>]*aria-label=(?:"${i18nValue(lang, 'settings_label')}"|${i18nValue(lang, 'settings_label')}[\\s>])`), `${lang}: the gear button has a name`);
+    assert.match(menu, /\blang-switch\b/, `${lang}: no language list in the menu`);
+    assert.match(menu, /\btheme-toggle\b/, `${lang}: no palette toggle in the menu`);
+    assert.ok(header.indexOf('☕') < header.indexOf(menu), `${lang}: the menu comes after the coffee link`);
+  }
 });
 
 test('the header keeps its original sticky behaviour at every width', () => {
@@ -94,11 +99,11 @@ test('JSON-LD @id values point at the English home, one Person and one WebSite f
   }
 });
 
-test('on narrow screens the language menu is anchored to the header row, like the mobile nav', () => {
+test('on narrow screens the settings panel is anchored to the header row, like the mobile nav', () => {
   const css = read('assets/css/main.css');
   const tablet = css.match(/@media \(max-width: 900px\) \{[\s\S]*?\n\}\n/)[0];
-  assert.match(tablet, /\.lang-switch\s*\{[^}]*position:\s*static/);
-  assert.match(tablet, /\.lang-menu\s*\{[^}]*right:\s*var\(--gutter\)/);
+  assert.match(tablet, /\.settings\s*\{[^}]*position:\s*static/);
+  assert.match(tablet, /\.settings-panel\s*\{[^}]*right:\s*var\(--gutter\)/);
   const phone = css.match(/@media \(max-width: 480px\) \{[\s\S]*?\n\}\n/)[0];
-  assert.match(phone, /\.lang-menu\s*\{[^}]*left:\s*var\(--gutter\)/);
+  assert.match(phone, /\.settings-panel\s*\{[^}]*left:\s*var\(--gutter\)/);
 });

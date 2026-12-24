@@ -85,7 +85,7 @@ test('high-contrast preference drops the stipple', () => {
 // ---- review fixes (final review) ----
 
 const tabletBlock = block(css, '@media (max-width: 900px) {\n  .site-nav { display: none; }') ?? '';
-const phoneBlock = block(css, '@media (max-width: 480px) {\n  /* A wrapped') ?? '';
+const phoneBlock = block(css, '@media (max-width: 480px) {\n  /* The header scrolls') ?? '';
 
 test('mobile menu panel is anchored to the header, not to the menu button', () => {
   // Anchored to the button, the panel hung 91px off a 390px phone and 158px off a wrapped 481px header.
