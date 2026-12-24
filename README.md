@@ -7,7 +7,7 @@ The site is styled as a retro CDE/Motif desktop: stacked windows, an xterm hero,
 - **[open-mtp-client](https://kidpeterpan.github.io/open-mtp-client/)**: a Mac app for copying files between a Mac and an Android phone.
 - **[Inkbound](https://kidpeterpan.github.io/inkbound/)**: an Obsidian plugin that exports notes as EPUB books for e-readers.
 - **[Mini apps](https://kidpeterpan.github.io/apps/)**: a Thai mortgage calculator and an OpenCode Go model comparison that run in the browser.
-- **[Games](https://kidpeterpan.github.io/games/)**: small games that run in the browser.
+- **[Games](https://kidpeterpan.github.io/games/)**: small games that run in the browser, published here as finished builds.
 
 ## Stack
 
@@ -101,7 +101,9 @@ npm test
 
 ## Games
 
-Each game is a page bundle in `content/games/`, and its finished build is in `static/games/<slug>/play/`:
+The games in this repository are finished builds, ready for the browser to run. They are not the source code.
+
+Each game is a page bundle in `content/games/`, and its build is in `static/games/<slug>/play/`:
 
 ```text
 content/games/tuk-888/
