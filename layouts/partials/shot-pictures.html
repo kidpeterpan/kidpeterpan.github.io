@@ -4,7 +4,8 @@
 {{- $darkImage := .page.Resources.Get $darkImageName -}}
 {{- $pictureOptions := dict "alt" .alt "width" .width -}}
 
-{{- partial "shot-picture.html" (merge $pictureOptions (dict "image" $lightImage "class" "shot-light" "hero" .hero)) -}}
+{{- /* "shot-light" is hidden in dark mode, so only a picture with a dark twin may carry it. */ -}}
+{{- partial "shot-picture.html" (merge $pictureOptions (dict "image" $lightImage "class" (cond (ne $darkImage nil) "shot-light" "") "hero" .hero)) -}}
 {{- with $darkImage -}}
   {{- partial "shot-picture.html" (merge $pictureOptions (dict "image" . "class" "shot-dark" "hero" false)) -}}
 {{- end -}}
