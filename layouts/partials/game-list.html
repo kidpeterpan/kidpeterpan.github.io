@@ -1,0 +1,19 @@
+{{- /*
+  The games as rows with a picture, in their order.
+  Usage: partial "game-list.html" (dict "games" .RegularPages "heading" "h2")
+  "heading" is "h2" or "h3": html/template cannot build an element name from a variable.
+*/ -}}
+<ul class="game-list">
+  {{ range sort .games "Params.order" }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        {{ partial "shot.html" (dict "page" . "src" .Params.cover "alt" "" "width" 640) }}
+        <div class="game-copy">
+          {{ if eq $.heading "h2" }}<h2>{{ .Title }}</h2>{{ else }}<h3>{{ .Title }}</h3>{{ end }}
+          {{ if .Params.native_title }}<span class="native-title" lang="{{ .Params.native_lang }}">{{ .Params.native_title }}</span>{{ end }}
+          <p>{{ .Description }}</p>
+        </div>
+      </a>
+    </li>
+  {{ end }}
+</ul>

@@ -90,10 +90,10 @@ for (const { lang, locale } of others()) {
     assert.deepEqual([...got].filter((k) => !en.has(k)), [], `${lang}: extra keys`);
   });
 
-  test(`${lang}: the expected pages exist and /apps/ is not translated`, () => {
+  test(`${lang}: the expected pages exist, /apps/ and /games/ are not translated`, () => {
     const paths = pages(buildSite()).map((p) => p.path);
     for (const p of [`/${lang}/`, `/${lang}/404.html`, ...PRODUCTS.map((n) => `/${lang}/${n}/`)]) assert.ok(paths.includes(p), `${p} was not emitted`);
-    assert.deepEqual(paths.filter((p) => p.startsWith(`/${lang}/apps`)), []);
+    assert.deepEqual(paths.filter((p) => p.startsWith(`/${lang}/apps`) || p.startsWith(`/${lang}/games`)), []);
   });
 
   for (const path of [`/${lang}/`, ...PRODUCTS.map((n) => `/${lang}/${n}/`)]) {
@@ -107,13 +107,13 @@ for (const { lang, locale } of others()) {
     });
   }
 
-  test(`${lang}: internal links stay in the language (apps excepted)`, () => {
+  test(`${lang}: internal links stay in the language (apps and games excepted)`, () => {
     for (const path of [`/${lang}/`, `/${lang}/404.html`, ...PRODUCTS.map((n) => `/${lang}/${n}/`)]) {
       let html = page(path);
       html = html.replace(/<nav[^>]*\blang-switch\b[\s\S]*?<\/nav>/g, '');
       const scoped = [(html.match(/<header\b[\s\S]*?<\/header>/) || [''])[0], (html.match(/<main\b[\s\S]*?<\/main>/) || [''])[0], (html.match(/<footer\b[\s\S]*?<\/footer>/) || [''])[0]].join('\n');
       const hrefs = [...scoped.matchAll(/\bhref=(?:"([^"]*)"|([^\s>]+))/g)].map((m) => m[1] ?? m[2]).filter((h) => h.startsWith('/') && !h.startsWith('//'));
-      const stray = hrefs.filter((h) => !h.startsWith(`/${lang}/`) && !h.startsWith('/apps/'));
+      const stray = hrefs.filter((h) => !h.startsWith(`/${lang}/`) && !h.startsWith('/apps/') && !h.startsWith('/games/'));
       assert.deepEqual(stray, [], `${path}: links that leave /${lang}/`);
     }
   });
@@ -126,9 +126,10 @@ for (const { lang, locale } of others()) {
     }
   });
 
-  test(`${lang}: the English mini apps keep lang on the homepage`, () => {
+  test(`${lang}: the English mini apps and games keep lang on the homepage`, () => {
     const html = page(`/${lang}/`);
     assert.match(html, new RegExp(`<section[^>]*\\bmini-apps\\b[^>]*\\blang=${q}en-US${q}`));
+    assert.match(html, new RegExp(`<section[^>]*\\bgames\\b[^>]*\\blang=${q}en-US${q}`));
   });
 
   for (const name of PRODUCTS) {

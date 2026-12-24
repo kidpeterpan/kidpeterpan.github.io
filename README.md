@@ -7,6 +7,7 @@ The site is styled as a retro CDE/Motif desktop: stacked windows, an xterm hero,
 - **[open-mtp-client](https://kidpeterpan.github.io/open-mtp-client/)**: a Mac app for copying files between a Mac and an Android phone.
 - **[Inkbound](https://kidpeterpan.github.io/inkbound/)**: an Obsidian plugin that exports notes as EPUB books for e-readers.
 - **[Mini apps](https://kidpeterpan.github.io/apps/)**: a Thai mortgage calculator and an OpenCode Go model comparison that run in the browser.
+- **[Games](https://kidpeterpan.github.io/games/)**: small games that run in the browser.
 
 ## Stack
 
@@ -97,6 +98,29 @@ The mini apps live in `content/apps/`. Their data is in `data/*.yaml` and their 
 ```sh
 npm test
 ```
+
+## Games
+
+Each game is a page bundle in `content/games/`, and its finished build is in `static/games/<slug>/play/`:
+
+```text
+content/games/tuk-888/
+├── index.md        # title, description, controls and what the player needs
+└── cover.jpg       # 16:9 screenshot, used on every list and as the social image
+static/games/tuk-888/play/
+└── index.html      # the build, with its assets beside it
+```
+
+### Adding a game
+
+1. Run `hugo new games/<slug>/index.md`, fill in the fields, and put `cover.jpg` in the same folder.
+2. Build the game with relative paths (for Vite: `vite build --base ./`) and copy the output into `static/games/<slug>/play/`.
+3. Set `order` to place it, and remove `draft`. It appears on `/games/` and on the homepage automatically.
+4. Run `npm test`. It checks that the Play button opens a build whose files are all there. The page baseline test fails for a new page on purpose: add the page to `tests/fixtures/parity-baseline.json`.
+
+### Updating a game
+
+Replace the whole `static/games/<slug>/play/` folder, so that no old files stay behind.
 
 ## Deployment
 

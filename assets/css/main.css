@@ -330,6 +330,12 @@ h1, h2, h3 {
   box-shadow: var(--shadow-hard);
 }
 
+/* Five links fit beside the brand on one row from here up, a little closer together. */
+@media (max-width: 1240px) {
+  .site-nav { gap: 5px; }
+  .site-nav a { padding: 6px 8px; }
+}
+
 @media (max-width: 900px) {
   .site-nav { display: none; }
   .nav-mobile { display: block; }
@@ -935,6 +941,74 @@ html:not([data-theme="dark"]) .shot-dark { display: none; }
 .mini-app-list strong { font-size: 18px; }
 .mini-app-list span:last-child { color: var(--muted); font-size: 15px; }
 .mini-app-list a:hover strong { color: var(--accent); text-decoration: underline; }
+
+/* Games: a row with a picture for each, on the homepage and on /games/ */
+.games .well > h2 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
+.games .well > p { color: var(--muted); margin: 0 0 16px; }
+.games .list-head { margin-bottom: 24px; }
+
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.game-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 14px;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--hi) var(--sh) var(--sh) var(--hi);
+  outline: 1px solid var(--edge);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.game-list a:hover { background: color-mix(in srgb, var(--face) 88%, var(--hi)); }
+.game-list a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.game-list a:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: 4px; }
+.game-copy :is(h2, h3) { font-size: 21px; line-height: 1.25; margin: 0; }
+.game-copy p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.native-title { display: block; margin: 4px 0 0; font-weight: 600; }
+
+.game-page { max-width: 960px; margin: 0 auto; }
+.game-cover { display: block; margin: 20px 0; }
+.game-page .facts { margin: 24px 0 0; }
+.game-page .prose { margin-top: 24px; }
+.controls-title { font-size: 21px; margin: 28px 0 12px; }
+.controls { margin: 0; display: grid; gap: 10px; }
+
+.controls div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.controls dd { margin: 0; }
+
+.controls kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--hi) var(--sh) var(--sh) var(--hi);
+  outline: 1px solid var(--edge);
+  font: 700 14px var(--font-chrome);
+}
+
+@media (max-width: 640px) {
+  .game-list a { grid-template-columns: 1fr; gap: 14px; }
+  .controls div { grid-template-columns: 1fr; gap: 6px; }
+}
 
 .about-line {
   margin: 0;
@@ -1841,6 +1915,8 @@ html[lang|="ko"] body { line-height: 1.7; word-break: keep-all; overflow-wrap: b
   .lang-menu a,
   .lang-menu span,
   .app-card,
+  .game-list a,
+  .controls kbd,
   .app-result,
   .app-field input,
   .preset-edit,
@@ -1860,6 +1936,7 @@ html[lang|="ko"] body { line-height: 1.7; word-break: keep-all; overflow-wrap: b
   .lang-switch summary:hover,
   .lang-menu a:hover,
   .app-card:hover,
+  .game-list a:hover,
   .mini-app-list a:hover {
     background: Highlight;
     color: HighlightText;

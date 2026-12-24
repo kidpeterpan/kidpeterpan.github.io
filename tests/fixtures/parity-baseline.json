@@ -4,6 +4,7 @@
     "hrefs": [
       "/apps/opencode-go/",
       "/chiaki-ngx/",
+      "/games/tuk-888/",
       "/inkbound/",
       "/open-mtp-client/",
       "https://github.com/kidpeterpan",
@@ -77,6 +78,7 @@
     "h1": "แอปเล็ก ๆ ที่แก้ปัญหากวนใจ",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/tuk-888/",
       "/th/chiaki-ngx/",
       "/th/inkbound/",
       "/th/open-mtp-client/",
@@ -131,6 +133,7 @@
     "h1": "解决烦心小事的小应用。",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/tuk-888/",
       "/zh-cn/chiaki-ngx/",
       "/zh-cn/inkbound/",
       "/zh-cn/open-mtp-client/",
@@ -185,6 +188,7 @@
     "h1": "小さな悩みを解決する、小さなアプリ。",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/tuk-888/",
       "/ja/chiaki-ngx/",
       "/ja/inkbound/",
       "/ja/open-mtp-client/",
@@ -239,6 +243,7 @@
     "h1": "사소한 불편을 해결하는 작은 앱.",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/tuk-888/",
       "/ko/chiaki-ngx/",
       "/ko/inkbound/",
       "/ko/open-mtp-client/",
@@ -288,5 +293,24 @@
       "https://github.com/kidpeterpan/open-mtp-client/issues",
       "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
     ]
+  },
+  "/games/": {
+    "h1": "Games",
+    "hrefs": [
+      "/",
+      "/games/tuk-888/"
+    ]
+  },
+  "/games/tuk-888/": {
+    "h1": "Tuk-Tuk 888",
+    "hrefs": [
+      "/games/",
+      "/games/tuk-888/play/",
+      "https://www.openstreetmap.org/copyright"
+    ]
+  },
+  "/games/tuk-888/play/": {
+    "h1": "",
+    "hrefs": []
   }
 }

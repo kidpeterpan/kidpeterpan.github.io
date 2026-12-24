@@ -66,6 +66,17 @@
   {{- end -}}
   {{- $actionURLKey := cond (eq $product.cta_kind "download") "downloadUrl" "installUrl" -}}
   {{- $schema = merge $schema (dict $actionURLKey $product.cta.url) -}}
+{{- else if and $page.IsPage (eq $page.Section "games") -}}
+  {{- $schema = merge $schema (dict
+    "@type" "VideoGame"
+    "image" .image
+    "gamePlatform" "Web browser"
+    "applicationCategory" "GameApplication"
+    "operatingSystem" "Any"
+    "isAccessibleForFree" true
+    "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+    "author" (dict "@type" "Person" "name" site.Params.author "url" site.Params.github)
+  ) -}}
 {{- else if $page.IsSection -}}
   {{- $schema = merge $schema (dict "@type" "CollectionPage") -}}
 {{- end -}}

@@ -1,0 +1,41 @@
+{
+	"headPivot": "Head_Pivot",
+	"face": {
+		"eyes": {
+			"open": "Eyes_neutral",
+			"half": "Eyes_sleepy",
+			"closed": "Eyes_sleepy"
+		},
+		"mouth": {
+			"closed": null,
+			"i": "Mouth_surprised",
+			"a": "Mouth_happy"
+		},
+		"expressions": {
+			"happy": {
+				"eyes": "Eyes_happy",
+				"mouth": "Mouth_happy",
+				"mark": "Mark_happy"
+			},
+			"surprised": {
+				"eyes": "Eyes_surprised",
+				"mouth": "Mouth_surprised",
+				"mark": "Mark_surprised"
+			},
+			"angry": {
+				"eyes": "Eyes_angry",
+				"mouth": null,
+				"mark": "Mark_angry"
+			},
+			"sleepy": {
+				"eyes": "Eyes_sleepy",
+				"mouth": null,
+				"mark": "Mark_sleepy"
+			}
+		}
+	},
+	"figure": {
+		"bottom": -0.0004,
+		"top": 1.04
+	}
+}

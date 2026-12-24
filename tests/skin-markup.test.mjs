@@ -20,7 +20,7 @@ test('shell: skip link, front panel, palette toggle, status bar', () => {
   assert.equal(count(html, /<header\b/), 1);
   const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
   assert.match(header, cls('site-header'));
-  for (const label of ['open-mtp-client', 'Inkbound', 'Mini apps', 'GitHub']) assert.ok(header.includes(label), `nav lacks ${label}`);
+  for (const label of ['open-mtp-client', 'Inkbound', 'Mini apps', 'Games', 'GitHub']) assert.ok(header.includes(label), `nav lacks ${label}`);
   const toggle = header.match(/<button\b[^>]*theme-toggle[\s\S]*?<\/button>/);
   assert.ok(toggle, 'no theme toggle');
   assert.match(toggle[0], new RegExp(`aria-pressed=${q}false${q}`));
@@ -67,10 +67,16 @@ test('dark twins survive', () => {
   assert.ok(css.includes('html:not([data-theme="dark"]) .shot-dark { display: none; }'));
 });
 
+test('a picture without a dark twin stays visible in dark mode', () => {
+  for (const { path, html } of built()) {
+    assert.equal(count(html, new RegExp(`<picture class=${q}shot-light`)), count(html, new RegExp(`<picture class=${q}shot-dark`)), `${path}: a .shot-light without its .shot-dark is hidden in dark mode`);
+  }
+});
+
 test('window titles are real elements, not escaped text', () => {
   const home = page('/');
   assert.ok(!/&lt;(?:p|h[1-6])\b/.test(home), 'a window title leaked as escaped markup');
-  for (const id of ['win-term', 'win-open-mtp-client', 'win-inkbound', 'win-chiaki-ngx', 'win-mini-apps']) {
+  for (const id of ['win-term', 'win-open-mtp-client', 'win-inkbound', 'win-chiaki-ngx', 'win-mini-apps', 'win-games']) {
     assert.match(home, new RegExp(`<p class=${q}win-title${q} id=${q}${id}${q}>`), `no title element with id ${id}`);
   }
 });

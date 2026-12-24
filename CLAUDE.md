@@ -44,6 +44,10 @@ The mini-app rules at the end of the file still read the old token names (`--gre
 - A release is a one-line edit to `version`. The buttons point at "latest" pages, never at version-named files.
 - The homepage lists every `project` page by `params.order`. Leaf bundles are not sections, so the header nav is written by hand in `layouts/partials/nav-links.html`.
 
+**Games** are leaf bundles in `content/games/<slug>/`, rendered by `layouts/games/{list,single}.html`; `partials/game-list.html` draws the rows on `/games/` and on the homepage.
+- The game itself is a finished build in `static/games/<slug>/play/`, copied in from its own project. Never edit it here. It must use relative paths (`vite build --base ./`), and an update replaces the whole folder.
+- Each build has its own `index.html`, so it counts as a page in `skin-parity`. `tests/games.test.mjs` checks that every game is listed and that its build is complete.
+
 **Screenshots**: every image goes through `layouts/partials/shot.html` (via `shot-pictures.html` and `shot-picture.html`). These output `<picture>` with WebP plus a fallback, intrinsic `width`/`height`, and `loading="lazy"` (`fetchpriority="high"` for the hero).
 - A sibling `<name>-dark.<ext>` is a dark-mode twin that CSS swaps in by `data-theme`.
 - Body images are plain Markdown. `layouts/_default/_markup/render-image.html` routes them through `shot.html`.
@@ -51,11 +55,11 @@ The mini-app rules at the end of the file still read the old token names (`--gre
 - Never hotlink images. Copy them into the bundle.
 
 **Languages**: English at the root (`/`), then `/th/`, `/zh-cn/`, `/ja/`, `/ko/`. Hugo's own multilingual mode, translation by file name (`index.th.md` beside `index.md`; `_index.th.md` for the home page).
-- Translated: the home page and the three product pages. **Not translated**: `/apps/` and the mini apps (English only; the switcher sends their visitors to that language's home page, and the home pages of every language list the English mini apps under `lang="en-US"`).
+- Translated: the home page and the three product pages. **Not translated**: `/apps/`, the mini apps, `/games/` and the games (English only; the switcher sends their visitors to that language's home page, and the home pages of every language list the English mini apps and games under `lang="en-US"`).
 - `[languages.<key>]` in `hugo.toml` carries `locale` (also the `<html lang>` and `hreflang` value), `label` (the native name shown in the switcher), `weight`, and its own `params.siteTitleFull` and `params.description`. `hugo.Sites.Default` is the English site (`site.Sites` is deprecated).
 - **A translated file carries only translatable fields** (see `tests/i18n.test.mjs`: `NEUTRAL` and `TRANSLATABLE`). `version`, `repo_url`, `license`, `os`, `order`, `images`, `hero_image`, `icon`, URLs and `cta_kind` live only in the English file; `partials/product-params.html` merges them in. Templates read product fields through it, never `.Params` directly, so a release is still a one-line edit of `version`. A translated file also needs `layout = 'project'` and `date`.
 - UI strings are in `i18n/<key>.toml`, flat `key = "value"` lines (the tests parse them with one regex). Every language file has exactly the keys of `en.toml`. Values that contain HTML go through `safeHTML` in the template.
-- Internal links use `relLangURL` so they stay in the language; the Mini apps link uses `relURL` and carries `lang`. The switcher is `partials/lang-switch.html`; a 404 page never counts as a translation and carries no `hreflang`. JSON-LD `@id`s always name the default-language home (one Person, one WebSite).
+- Internal links use `relLangURL` so they stay in the language; the Mini apps and Games links use `relURL` and carry `lang`. The switcher is `partials/lang-switch.html`; a 404 page never counts as a translation and carries no `hreflang`. JSON-LD `@id`s always name the default-language home (one Person, one WebSite).
 - Fonts: CJK pages redefine `--font-body`, `--font-mono` and `--font-chrome` on `html[lang|="zh"|"ja"|"ko"]` (no webfont), with line-height 1.7 (Korean also `word-break: keep-all`). Use `[lang|="th"]`-style selectors: `:lang(th)` matches every descendant and would override the monospace chrome, and an exact `[lang="th"]` misses `th-TH`. The palette names come from i18n through `data-pal-light`/`data-pal-dark` on the toggle; `theme.js` holds no words.
 - Hugo writes `/en/index.html` as a redirect to `/`, and `/sitemap.xml` is a sitemap index (`/en/sitemap.xml`, `/th/sitemap.xml`, ...). `tests/helpers/build.mjs` skips the redirect stub.
 - **To add a language**: a `[languages.<key>]` block (with `hasCJKLanguage = true` for CJK), `i18n/<key>.toml`, `content/_index.<key>.md` and `content/<product>/index.<key>.md` for the three products, a font rule if it needs one, then add its pages to `tests/fixtures/parity-baseline.json` (additions only: build, `summarize` each new page).

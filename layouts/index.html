@@ -71,6 +71,19 @@
       </section>
     {{ end }}
 
+    {{ with hugo.Sites.Default.GetPage "/games" }}
+      <section class="win games out"{{ if ne site.Language.Locale hugo.Sites.Default.Language.Locale }} lang="{{ hugo.Sites.Default.Language.Locale }}"{{ end }} aria-labelledby="win-games">
+        {{ partial "window-bar.html" (dict "id" "win-games" "title" (i18n "mini_apps_window" (dict "title" .Title)) "tag" "p") }}
+        <div class="win-body">
+          <div class="well in">
+            <h2>{{ .Title }}</h2>
+            <p>{{ .Description }}</p>
+            {{ partial "game-list.html" (dict "games" .RegularPages "heading" "h3") }}
+          </div>
+        </div>
+      </section>
+    {{ end }}
+
     <p class="about-line in">{{ i18n "about_line" (dict "url" site.Params.github) | safeHTML }}</p>
   </main>
 {{ end }}
