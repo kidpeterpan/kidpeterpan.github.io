@@ -29,19 +29,30 @@
 
           <div class="prose">{{ .Content }}</div>
 
+          {{ $touch := .Params.touch_controls }}
           {{ with .Params.controls }}
-            <h2 class="controls-title">Controls</h2>
-            <dl class="controls">
-              {{ range . }}
-                <div>
-                  <dt>{{ range .keys }}<kbd>{{ . }}</kbd> {{ end }}</dt>
-                  <dd>{{ .does }}</dd>
-                </div>
-              {{ end }}
-            </dl>
+            <h2 class="controls-title">{{ if $touch }}Controls on a computer{{ else }}Controls{{ end }}</h2>
+            {{ template "game-controls" (dict "rows" . "lang" "") }}
+          {{ end }}
+          {{ with $touch }}
+            <h2 class="controls-title">Controls on a phone</h2>
+            {{ template "game-controls" (dict "rows" . "lang" $.Params.native_lang) }}
           {{ end }}
         </div>
       </div>
     </section>
   </main>
+{{ end }}
+
+{{/* The buttons on a touch screen carry the game's own words, so they take its language. */}}
+{{ define "game-controls" }}
+  {{ $lang := .lang }}
+  <dl class="controls">
+    {{ range .rows }}
+      <div>
+        <dt>{{ range .keys }}<kbd{{ with $lang }} lang="{{ . }}"{{ end }}>{{ . }}</kbd> {{ end }}</dt>
+        <dd>{{ .does }}</dd>
+      </div>
+    {{ end }}
+  </dl>
 {{ end }}

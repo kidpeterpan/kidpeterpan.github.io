@@ -115,7 +115,7 @@ static/games/tuk-888/play/
 
 ### Adding a game
 
-1. Run `hugo new games/<slug>/index.md`, fill in the fields, and put `cover.jpg` in the same folder.
+1. Run `hugo new games/<slug>/index.md`, fill in the fields, and put `cover.jpg` in the same folder. If the game also plays on a phone, list its buttons under `[[params.touch_controls]]`.
 2. Build the game with relative paths (for Vite: `vite build --base ./`) and copy the output into `static/games/<slug>/play/`.
 3. Set `order` to place it, and remove `draft`. It appears on `/games/` and on the homepage automatically.
 4. Run `npm test`. It checks that the Play button opens a build whose files are all there. The page baseline test fails for a new page on purpose: add the page to `tests/fixtures/parity-baseline.json`.

@@ -11,7 +11,7 @@ native_title = 'ตุ๊กซิ่ง 888 version พระนคร'
 native_lang = 'th'
 cover = 'cover.jpg'
 cover_alt = 'A teal tuk-tuk with the number plate 888 drifts past a white palace wall and golden spires at sunset, with a speedometer and a map of the course on the screen.'
-needs = 'A computer with a keyboard'
+needs = 'A computer with a keyboard, or a phone held sideways'
 game_language = 'Thai'
 download = 'About 6 MB'
 
@@ -30,6 +30,18 @@ does = 'Hold it in a corner to drift. Let go for a boost'
 [[params.controls]]
 keys = ['C', 'R', 'M']
 does = 'Change the camera, go back to the street, sound on or off'
+
+[[params.touch_controls]]
+keys = ['←', '→']
+does = 'Steer with the left thumb. The tuk-tuk accelerates by itself'
+
+[[params.touch_controls]]
+keys = ['ดริฟต์']
+does = 'Drift: hold it in a corner, and let go for a boost'
+
+[[params.touch_controls]]
+keys = ['เบรก']
+does = 'Brake. Keep holding it to reverse'
 +++
 
 Kid drives. Hana sits in the back and tips for good drifts. Hit a wall and the tip you have not been paid yet is gone.
