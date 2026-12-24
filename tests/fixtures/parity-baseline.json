@@ -4,6 +4,7 @@
     "hrefs": [
       "/apps/opencode-go/",
       "/chiaki-ngx/",
+      "/games/lane-man/",
       "/games/tuk-888/",
       "/inkbound/",
       "/open-mtp-client/",
@@ -78,6 +79,7 @@
     "h1": "แอปเล็ก ๆ ที่แก้ปัญหากวนใจ",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/lane-man/",
       "/games/tuk-888/",
       "/th/chiaki-ngx/",
       "/th/inkbound/",
@@ -133,6 +135,7 @@
     "h1": "解决烦心小事的小应用。",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/lane-man/",
       "/games/tuk-888/",
       "/zh-cn/chiaki-ngx/",
       "/zh-cn/inkbound/",
@@ -188,6 +191,7 @@
     "h1": "小さな悩みを解決する、小さなアプリ。",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/lane-man/",
       "/games/tuk-888/",
       "/ja/chiaki-ngx/",
       "/ja/inkbound/",
@@ -243,6 +247,7 @@
     "h1": "사소한 불편을 해결하는 작은 앱.",
     "hrefs": [
       "/apps/opencode-go/",
+      "/games/lane-man/",
       "/games/tuk-888/",
       "/ko/chiaki-ngx/",
       "/ko/inkbound/",
@@ -298,6 +303,7 @@
     "h1": "Games",
     "hrefs": [
       "/",
+      "/games/lane-man/",
       "/games/tuk-888/"
     ]
   },
@@ -310,6 +316,17 @@
     ]
   },
   "/games/tuk-888/play/": {
+    "h1": "",
+    "hrefs": []
+  },
+  "/games/lane-man/": {
+    "h1": "LANE MAN",
+    "hrefs": [
+      "/games/",
+      "/games/lane-man/play/"
+    ]
+  },
+  "/games/lane-man/play/": {
     "h1": "",
     "hrefs": []
   }
