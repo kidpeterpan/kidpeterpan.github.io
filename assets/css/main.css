@@ -718,6 +718,16 @@ html[data-theme="dark"] .hero::before {
   box-shadow: inset -15px -6px 0 0 #f3e3b3;
 }
 
+/* On a small screen the name fills the top line, so the moon hangs over the signpost. */
+@media (max-width: 899px) {
+  html[data-theme="dark"] .hero::before {
+    top: auto;
+    bottom: 306px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
 .hero .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
