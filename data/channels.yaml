@@ -1,0 +1,10 @@
+# Where the channel lives, in the order the site shows it. The signpost, the footer and the
+# data for search engines all read this list. The first one is also the main button.
+- name: YouTube
+  url: https://www.youtube.com/@pailentongnonna
+- name: TikTok
+  url: https://www.tiktok.com/@pailentongnonna
+- name: Facebook
+  url: https://www.facebook.com/pailentongnonna
+- name: X
+  url: https://x.com/pailentongnonna

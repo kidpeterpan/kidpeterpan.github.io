@@ -1,26 +1,19 @@
 {{ define "main" }}
   <main class="wrap list-body">
-    <section class="win out reveal" aria-labelledby="win-list-title">
-      {{ partial "window-bar.html" (dict "id" "win-list-title" "title" .Title "tag" "p") }}
-      <div class="win-body">
-        <div class="well in">
-          <header class="list-head">
-            <a href="{{ site.Home.RelPermalink }}" class="back-link"><span class="arr">←</span> Home</a>
-            <h1>{{ .Title }}</h1>
-            {{ with .Description }}
-              <p class="desc">{{ . }}</p>
-            {{ end }}
-          </header>
-          <ul class="page-list">
-            {{ range .RegularPages }}
-              <li>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                {{ with .Description }}<p>{{ . }}</p>{{ end }}
-              </li>
-            {{ end }}
-          </ul>
-        </div>
-      </div>
-    </section>
+    <header class="list-head">
+      <a href="{{ site.Home.RelPermalink }}" class="back-link"><span aria-hidden="true">←</span> Home</a>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}
+        <p class="desc">{{ . }}</p>
+      {{ end }}
+    </header>
+    <ul class="page-list">
+      {{ range .RegularPages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        </li>
+      {{ end }}
+    </ul>
   </main>
 {{ end }}

@@ -1,19 +1,12 @@
 {{ define "main" }}
   <main class="wrap list-body">
-    <section class="win games out reveal" aria-labelledby="win-games-title">
-      {{ partial "window-bar.html" (dict "id" "win-games-title" "title" (printf "%s — File Manager" .Title) "tag" "p") }}
-      <div class="win-body">
-        <div class="well in">
-          <header class="list-head">
-            <a href="{{ site.Home.RelPermalink }}" class="back-link"><span class="arr" aria-hidden="true">←</span> Home</a>
-            <h1>{{ .Title }}</h1>
-            {{ with .Description }}
-              <p class="desc">{{ . }}</p>
-            {{ end }}
-          </header>
-          {{ partial "game-list.html" (dict "games" .RegularPages "heading" "h2") }}
-        </div>
-      </div>
-    </section>
+    <header class="list-head">
+      <a href="{{ site.Home.RelPermalink }}" class="back-link"><span aria-hidden="true">←</span> Home</a>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}
+        <p class="desc">{{ . }}</p>
+      {{ end }}
+    </header>
+    {{ partial "game-list.html" (dict "games" .RegularPages "heading" "h2") }}
   </main>
 {{ end }}

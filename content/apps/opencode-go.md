@@ -11,5 +11,6 @@ icon = '📊'
 app_data = 'opencode-go'
 app_core_js = 'opencode-go-core.js'
 app_js = 'opencode-go.js'
+pitch = { th = 'เทียบโมเดลในแพ็กเกจ OpenCode Go เดือนละ $10 ทั้งโควตา ความเร็ว คุณภาพ และความคุ้ม' }
 hide_desc = true   # page shows only the heading + table (description stays in meta/card on /apps/)
 +++

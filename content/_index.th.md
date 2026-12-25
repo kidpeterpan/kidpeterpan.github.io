@@ -1,4 +1,4 @@
 ---
 title: หน้าแรก
-description: 'แอปฟรี: ย้ายไฟล์ Android ไป Mac, ส่งออกโน้ต Obsidian เป็น EPUB และ PlayStation Remote Play ที่มี OCR หลายเอนจิน พร้อมแปลเป็นไทยหรืออังกฤษ'
+description: 'ไปเล่นตรงโน้นนะ (pailentongnonna) ช่องของคิดกับฮานะ (Kid and Hana) มีเรื่องเล่า ข่าว และเกมเล่นฟรี ตามได้ทาง YouTube, TikTok, Facebook และ X'
 ---

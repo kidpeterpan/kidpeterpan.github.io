@@ -1,4 +1,4 @@
 ---
 title: ホーム
-description: '無料アプリ：Android から Mac へのファイル転送、Obsidian の EPUB 書き出し、複数の OCR エンジンとタイ語/英語の翻訳表示に対応した PlayStation Remote Play。'
+description: 'pailentongnonna (ไปเล่นตรงโน้นนะ) は Kid と Hana のタイ語チャンネル。お話、ニュース、無料のゲーム。YouTube、TikTok、Facebook、X でフォローできます。'
 ---

@@ -1,0 +1,13 @@
+{{- /* The signpost on the front page: one board per channel, each a plain link. */ -}}
+<nav class="signpost" aria-label="{{ i18n "follow_label" }}">
+  <ul>
+    {{- range hugo.Data.channels }}
+    <li>
+      <a href="{{ .url }}" target="_blank" rel="me noopener">
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 2h162l28 28-28 28H8q-6 0-6-6V8q0-6 6-6z"/></svg>
+        <span>{{ .name }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>

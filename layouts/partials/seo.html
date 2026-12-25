@@ -17,6 +17,8 @@
 {{- end }}
 {{- if eq .Kind "404" }}
 <meta name="robots" content="noindex">
+{{- else }}
+<meta name="robots" content="max-image-preview:large">
 {{- end }}
 
 <meta property="og:site_name" content="{{ site.Title }}">

@@ -1,10 +1,11 @@
 {{- $page := .page -}}
 {{- $params := partial "product-params.html" $page -}}
-{{- $homeURL := site.Home.Permalink -}}
-{{- /* One Person and one WebSite for every language: the ids always name the default-language home. */ -}}
+{{- /* One WebSite, one channel and one Person for every language: the ids always name the default-language home. */ -}}
 {{- $idBase := hugo.Sites.Default.Home.Permalink -}}
 {{- $personID := printf "%s#person" $idBase -}}
 {{- $websiteID := printf "%s#website" $idBase -}}
+{{- $channelID := printf "%s#channel" $idBase -}}
+{{- $channelNames := slice "pailentongnonna" "Kid and Hana" "คิดกับฮานะ" -}}
 {{- $language := $params.content_lang | default site.Language.Locale -}}
 {{- $licenseURL := $params.license_url | default (printf "%s/blob/main/LICENSE" $params.repo_url) -}}
 
@@ -12,8 +13,23 @@
   "@type" "Person"
   "@id" $personID
   "name" site.Params.author
-  "url" $homeURL
+  "url" $idBase
   "sameAs" (slice site.Params.github)
+-}}
+
+{{- $channelURLs := slice -}}
+{{- range hugo.Data.channels }}{{ $channelURLs = $channelURLs | append .url }}{{ end -}}
+{{- $channel := dict
+  "@type" "Organization"
+  "@id" $channelID
+  "name" hugo.Sites.Default.Title
+  "alternateName" $channelNames
+  "url" $idBase
+  "description" .description
+  "logo" ("favicon.png" | absURL)
+  "image" .image
+  "founder" (dict "@id" $personID)
+  "sameAs" $channelURLs
 -}}
 
 {{- $schema := dict
@@ -33,12 +49,14 @@
       (dict
         "@type" "WebSite"
         "@id" $websiteID
-        "name" site.Title
-        "url" $homeURL
+        "name" hugo.Sites.Default.Title
+        "alternateName" $channelNames
+        "url" $idBase
         "description" .description
         "inLanguage" $language
-        "publisher" (dict "@id" $personID)
+        "publisher" (dict "@id" $channelID)
       )
+      $channel
       $person
     )
   -}}

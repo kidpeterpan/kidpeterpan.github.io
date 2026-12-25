@@ -16,6 +16,9 @@ needs = 'A computer with a keyboard, or a phone held sideways'
 game_language = 'Thai'
 download = 'About 6 MB'
 
+[params.pitch]
+th = 'ซิ่งตุ๊กตุ๊กรอบพระนคร จากสนามหลวงไปอนุสาวรีย์ประชาธิปไตยแล้วกลับ จะแข่งกับเวลาสามรอบ หรือขับชมเมืองไปเรื่อย ๆ ก็ได้'
+
 [[params.controls]]
 keys = ['↑', '↓']
 does = 'Accelerate, brake and reverse'

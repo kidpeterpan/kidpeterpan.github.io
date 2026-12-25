@@ -1,0 +1,18 @@
+{{- /*
+  The words on the card of a game or a mini app. Those pages exist in English only, but a front
+  page in another language may have its own words for them: [params.pitch] th = '...'. Without
+  one the English description stays, marked as English. A game that has a title in the language
+  of the page goes by that title.
+  Usage: partial "card-text.html" <page>. Returns title, alias and text, each with its _lang,
+  which is empty when it is the language of the page around it.
+*/ -}}
+{{- $here := site.Language.Lang -}}
+{{- $english := cond (eq $here .Language.Lang) "" .Language.Locale -}}
+{{- $words := dict "title" .Title "title_lang" $english "alias" .Params.native_title "alias_lang" .Params.native_lang "text" .Description "text_lang" $english -}}
+{{- if and .Params.native_title (eq .Params.native_lang $here) -}}
+  {{- $words = merge $words (dict "title" .Params.native_title "title_lang" "" "alias" "") -}}
+{{- end -}}
+{{- with index (.Params.pitch | default dict) $here -}}
+  {{- $words = merge $words (dict "text" . "text_lang" "") -}}
+{{- end -}}
+{{- return $words -}}

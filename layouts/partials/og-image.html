@@ -32,8 +32,8 @@
 {{- $out := "" -}}
 {{- with resources.Get "images/og-base.png" -}}
   {{- $font := resources.Get "fonts/IBMPlexSansThai-Bold.ttf" -}}
-  {{- $t1 := images.Text $text (dict "font" $font "size" 54 "linespacing" 22 "color" "#0F211B" "x" 72 "y" 150) -}}
-  {{- $t2 := images.Text "kidpeterpan.github.io" (dict "font" $font "size" 30 "color" "#1C5C49" "x" 72 "y" 522) -}}
+  {{- $t1 := images.Text $text (dict "font" $font "size" 54 "linespacing" 22 "color" "#1b2430" "x" 72 "y" 96) -}}
+  {{- $t2 := images.Text "kidpeterpan.github.io" (dict "font" $font "size" 30 "color" "#1b2430" "x" 72 "y" 548) -}}
   {{- $out = .Filter $t1 $t2 -}}
 {{- end -}}
 {{- return $out -}}

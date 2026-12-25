@@ -19,7 +19,7 @@ test('CJK languages redefine the font tokens on <html>, with system fonts only',
     const sub = primary(locale);
     const rule = css.match(new RegExp(`html\\[lang\\|="${sub}"\\]\\s*\\{[^}]*\\}`));
     assert.ok(rule, `${lang}: no html[lang|="${sub}"] token rule`);
-    for (const token of ['--font-body', '--font-mono', '--font-chrome']) assert.ok(rule[0].includes(token), `${lang}: rule lacks ${token}`);
+    for (const token of ['--font-body', '--font-mono', '--font-display']) assert.ok(rule[0].includes(token), `${lang}: rule lacks ${token}`);
   }
   const base = read('layouts/_default/baseof.html');
   assert.ok(!/Noto\+Sans\+(SC|JP|KR|CJK)/.test(base), 'a CJK webfont was added to the page head');

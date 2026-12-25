@@ -38,7 +38,7 @@ The site becomes the home of the Thai channel **ไปเล่นตรงโ�
 
 **Where Thai lives.** Picked: Thai becomes the default language, so `/` is Thai, the English home moves to `/en/`, and `/th/` forwards to `/`. The other choice was to keep English at `/` and put `/th/` in the bios. That moves nothing, but the short address would greet a Thai audience in English.
 
-**How to change the look.** Picked: keep the window markup and give its tokens and primitives (`.win`, `.btn`, `.out`, `.in`) the new look. A rewrite of the stylesheet would put the mini apps at risk for no gain a visitor can see.
+**How to change the look.** Picked: replace the window markup by one `.card`, and keep the mini apps' own rules and class names. Keeping `.win`/`.out`/`.in` (the first idea) would have left a desktop metaphor in every template that nothing on the page shows any more.
 
 **Clips.** Picked: a picture and a title that link to YouTube, from one data file. An embedded player would load third-party code on the front page and keep the view off the channel's own page.
 

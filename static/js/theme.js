@@ -16,15 +16,6 @@
     try { localStorage.setItem('mha-theme', t); } catch (e) {}
     syncToggle();
   }
-  // Load reveal: hide before first paint, release shortly after.
-  document.documentElement.classList.add('anim-pre');
-  window.addEventListener('DOMContentLoaded', function () {
-    setTimeout(function () {
-      document.documentElement.classList.remove('anim-pre');
-      document.documentElement.classList.add('is-loaded');
-    }, 60);
-  });
-
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;

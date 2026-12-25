@@ -18,7 +18,7 @@
     {{ partial "seo.html" . }}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Mali:wght@600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     {{ with (templates.Defer (dict "key" "global")) }}
       {{ partial "css.html" . }}
     {{ end }}
@@ -35,9 +35,12 @@
   <body>
     <a class="skip-link" href="#content">{{ i18n "skip_link" }}</a>
 
-    <header class="site-header out">
+    <header class="site-header">
       <div class="wrap">
-        <a href="{{ "/" | relLangURL }}" class="brand">kidpeterpan<i>:~$</i></a>
+        <a href="{{ "/" | relLangURL }}" class="brand">
+          {{ with resources.Get "images/cast/face.png" }}<img src="{{ (.Process "resize 108x webp drawing").RelPermalink }}" width="36" height="36" alt="">{{ end }}
+          <span>{{ site.Title }}</span>
+        </a>
         <div class="header-right">
           <nav class="site-nav" aria-label="{{ i18n "nav_main_label" }}">
             {{ partial "nav-links.html" (dict "page" .) }}
@@ -58,13 +61,16 @@
       {{ block "main" . }}{{ end }}
     </div>
 
-    <footer class="site-footer status-bar out">
+    <footer class="site-footer">
       <div class="wrap">
-        <p>{{ i18n "footer_line" (dict "year" now.Year) }}</p>
-        <nav aria-label="{{ i18n "nav_footer_label" }}">
-          {{ partial "nav-links.html" (dict "page" . "full" true) }}
-          <a href="{{ site.Params.coffee }}">{{ i18n "coffee_link" }}</a>
-        </nav>
+        {{ partial "follow.html" . }}
+        <div class="footer-line">
+          <p>{{ i18n "footer_line" (dict "year" now.Year) }}</p>
+          <nav aria-label="{{ i18n "nav_footer_label" }}">
+            {{ partial "nav-links.html" (dict "page" . "full" true) }}
+            <a href="{{ site.Params.coffee }}">{{ i18n "coffee_link" }}</a>
+          </nav>
+        </div>
       </div>
     </footer>
 

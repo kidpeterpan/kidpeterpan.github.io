@@ -140,8 +140,17 @@ for (const { lang, locale } of others()) {
 
   test(`${lang}: the English mini apps and games keep lang on the homepage`, () => {
     const html = page(homePath(lang));
-    assert.match(html, new RegExp(`<section[^>]*\\bmini-apps\\b[^>]*\\blang=${q}en-US${q}`));
-    assert.match(html, new RegExp(`<section[^>]*\\bgames\\b[^>]*\\blang=${q}en-US${q}`));
+    // Words written for this language stand alone; the English ones say that they are English.
+    for (const [file, path, tag] of [
+      ['content/games/tuk-888/index.md', '/games/tuk-888/', 'p'],
+      ['content/games/lane-man/index.md', '/games/lane-man/', 'p'],
+      ['content/apps/opencode-go.md', '/apps/opencode-go/', 'span'],
+    ]) {
+      const card = html.match(new RegExp(`<a href=${q}${path}${q}>[\\s\\S]*?</a>`));
+      assert.ok(card, `no card for ${path}`);
+      const own = new RegExp(`\\b${lang}\\s*=\\s*'`).test(read(file));
+      assert.equal(new RegExp(`<${tag} lang=${q}en-US${q}>`).test(card[0]), !own, `${path}: lang of the text`);
+    }
   });
 
   for (const name of PRODUCTS) {

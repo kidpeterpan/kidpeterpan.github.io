@@ -1,34 +1,20 @@
 {{ define "main" }}
   <main class="wrap list-body">
-    <section class="win out reveal" aria-labelledby="win-apps-title">
-      {{ partial "window-bar.html" (dict "id" "win-apps-title" "title" (printf "%s — File Manager" .Title) "tag" "p") }}
-      <div class="win-body">
-        <div class="well in">
-          <header class="list-head">
-            <a href="{{ site.Home.RelPermalink }}" class="back-link"><span class="arr" aria-hidden="true">←</span> Home</a>
-            <h1>{{ .Title }}</h1>
-            {{ with .Description }}
-              <p class="desc">{{ . }}</p>
-            {{ end }}
-          </header>
-
-          <section style="margin-top: 28px;">
-            <div class="section-head">
-              <div class="rule"></div>
-              <span class="count">{{ len .RegularPages }} app{{ if ne (len .RegularPages) 1 }}s{{ end }}</span>
-            </div>
-            <div class="app-grid">
-              {{ range sort .RegularPages "Params.order" }}
-                <a class="app-card" href="{{ .RelPermalink }}"{{ with .Params.content_lang }} lang="{{ . }}"{{ end }}>
-                  <span class="app-icon" aria-hidden="true">{{ .Params.icon | default "🔧" }}</span>
-                  <h3>{{ .Title }}</h3>
-                  <p>{{ .Description }}</p>
-                </a>
-              {{ end }}
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
+    <header class="list-head">
+      <a href="{{ site.Home.RelPermalink }}" class="back-link"><span aria-hidden="true">←</span> Home</a>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}
+        <p class="desc">{{ . }}</p>
+      {{ end }}
+    </header>
+    <div class="app-grid">
+      {{ range sort .RegularPages "Params.order" }}
+        <a class="app-card" href="{{ .RelPermalink }}"{{ with .Params.content_lang }} lang="{{ . }}"{{ end }}>
+          <span class="app-icon" aria-hidden="true">{{ .Params.icon | default "🔧" }}</span>
+          <h2>{{ .Title }}</h2>
+          <p>{{ .Description }}</p>
+        </a>
+      {{ end }}
+    </div>
   </main>
 {{ end }}

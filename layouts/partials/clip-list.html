@@ -1,0 +1,24 @@
+{{- /*
+  The clips in data/clips.yaml, each a picture and a title that link to YouTube. The picture is
+  assets/images/clips/<id>.jpg, or YouTube's own upright picture fetched while building. A clip
+  with neither still gets its card.
+*/ -}}
+<ul class="clip-list" lang="th">
+  {{- range hugo.Data.clips }}
+    {{- $image := resources.Get (printf "images/clips/%s.jpg" .id) }}
+    {{- if not $image }}
+      {{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/oar2.jpg" .id)) }}
+        {{- if not .Err }}{{ $image = .Value }}{{ end }}
+      {{- end }}
+    {{- end }}
+  <li>
+    <a href="https://www.youtube.com/shorts/{{ .id }}" target="_blank" rel="noopener">
+      <span class="clip-frame">
+        {{- with $image }}{{ partial "shot-picture.html" (dict "image" . "alt" "" "width" 480) }}{{ end }}
+        <svg class="clip-play" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18"/><path d="M16 12.5v15L28 20z"/></svg>
+      </span>
+      <span class="clip-title">{{ .title }}</span>
+    </a>
+  </li>
+  {{- end }}
+</ul>

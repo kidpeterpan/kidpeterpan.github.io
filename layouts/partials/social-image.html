@@ -12,7 +12,11 @@
   {{- $bundleImage = $.Resources.Get . -}}
 {{- end -}}
 
-{{- if $bundleImage -}}
+{{- if .IsHome -}}
+  {{- with resources.Get "images/og-home.png" -}}
+    {{- $socialImage = dict "url" .Permalink "width" .Width "height" .Height -}}
+  {{- end -}}
+{{- else if $bundleImage -}}
   {{- $card := $bundleImage.Fill "1200x630 top" -}}
   {{- $socialImage = dict "url" $card.Permalink "width" $card.Width "height" $card.Height -}}
 {{- else if $declaredImage -}}

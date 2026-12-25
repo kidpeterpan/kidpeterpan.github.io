@@ -1,8 +1,8 @@
 # kidpeterpan.github.io
 
-A small portfolio of free, open source apps by kidpeterpan, at [kidpeterpan.github.io](https://kidpeterpan.github.io/).
+The home of the Thai channel [ไปเล่นตรงโน้นนะ (pailentongnonna)](https://kidpeterpan.github.io/), with Kid (คิด) and Hana (ฮานะ), and of the free apps and games around it.
 
-The site is styled as a retro CDE/Motif desktop: stacked windows, an xterm hero, and two palettes named Default and Midnight.
+Follow the channel: [YouTube](https://www.youtube.com/@pailentongnonna), [TikTok](https://www.tiktok.com/@pailentongnonna), [Facebook](https://www.facebook.com/pailentongnonna), [X](https://x.com/pailentongnonna).
 
 - **[open-mtp-client](https://kidpeterpan.github.io/open-mtp-client/)**: a Mac app for copying files between a Mac and an Android phone.
 - **[Inkbound](https://kidpeterpan.github.io/inkbound/)**: an Obsidian plugin that exports notes as EPUB books for e-readers.
@@ -59,6 +59,17 @@ hugo --minify
 ```
 
 The generated site is written to `public/`. Hugo output and local development files are ignored by Git.
+
+## Adding a clip to the front page
+
+Put one entry at the top of `data/clips.yaml`:
+
+```yaml
+- id: TDi6oXLmgqM   # from youtube.com/shorts/<id>
+  title: "เล่าเรื่อง: คืนนั้นไฟดับทั้งซอย"
+```
+
+The picture is fetched from YouTube during the build. The four accounts are in `data/channels.yaml`.
 
 ## Products
 

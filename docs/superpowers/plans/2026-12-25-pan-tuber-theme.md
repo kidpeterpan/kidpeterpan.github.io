@@ -43,12 +43,12 @@
 - Produces: `partial "english-site.html"` returns the English `Site`, the owner of version numbers, links and the English-only sections. `hugo.Sites.Default` now means Thai.
 - Produces, in `tests/helpers/i18n.mjs`: `homePath(lang)`, `productPath(lang, name)`, `notFoundPath(lang)`. They replace `prefix(lang)`.
 
-- [ ] Rewrite the helpers and the language tests for the new addresses. New assertions: `/` has `<html lang=th-TH>`; `/en/` exists; `/th/` is a refresh stub to `/`; `x-default` of the home is `/en/` and of a product its English page; every path of the old baseline still exists or is a stub, `/th/404.html` excepted.
-- [ ] Run `npm test`: the new assertions fail.
-- [ ] Make Thai the default language; mount `content` with `sites.matrix` languages `['en']` so files without a suffix stay English; pin the English and Thai URLs with `url`.
-- [ ] Point every "facts" lookup at `english-site.html`, and every home or product link at the page's own `RelPermalink`.
-- [ ] `npm test` passes. Compare the build with a build of `816b210`: same h1 and `<main>` links on every page that is not a home page.
-- [ ] Commit.
+- [x] Rewrite the helpers and the language tests for the new addresses. New assertions: `/` has `<html lang=th-TH>`; `/en/` exists; `/th/` is a refresh stub to `/`; `x-default` of the home is `/en/` and of a product its English page; every path of the old baseline still exists or is a stub, `/th/404.html` excepted.
+- [x] Run `npm test`: the new assertions fail.
+- [x] Make Thai the default language; mount `content` with `sites.matrix` languages `['en']` so files without a suffix stay English; pin the English and Thai URLs with `url`.
+- [x] Point every "facts" lookup at `english-site.html`, and every home or product link at the page's own `RelPermalink`.
+- [x] `npm test` passes. Compare the build with a build of `816b210`: same h1 and `<main>` links on every page that is not a home page.
+- [x] Commit.
 
 ### Task 2: Pictures of Kid and Hana
 
@@ -59,11 +59,11 @@
 **Interfaces:**
 - Produces: `images/cast/hero.png` (both, transparent, feet on one line), `images/cast/kid.png`, `images/cast/hana.png`.
 
-- [ ] Render from the existing 3D models with their own materials: Kid in the yellow hoodie pointing right, Hana in the kimono waving.
-- [ ] Compose the 1200×630 share picture with both names, and the icon.
-- [ ] Strip metadata and search every new file for a user name or address: nothing found.
-- [ ] Look at each picture on `#e9eef4` and on the dark page colour.
-- [ ] Commit.
+- [x] Render from the existing 3D models with their own materials: Kid in the yellow hoodie pointing right, Hana in the kimono waving.
+- [x] Compose the 1200×630 share picture with both names, and the icon.
+- [x] Strip metadata and search every new file for a user name or address: nothing found.
+- [x] Look at each picture on `#e9eef4` and on the dark page colour.
+- [x] Commit.
 
 ### Task 3: The look, on every page
 
@@ -72,13 +72,13 @@
 - Test: `tests/skin-tokens.test.mjs`, `tests/skin-markup.test.mjs`, `tests/i18n-typography.test.mjs`, `tests/i18n-switcher.test.mjs`
 
 **Interfaces:**
-- Produces, as tokens: `--page`, `--paper`, `--face`, `--pressed`, `--ink`, `--muted`, `--line`, `--edge`, `--accent`, `--button`, `--button-ink`, `--sky`, `--ground`, `--wood`, `--wood-ink`, `--font-chrome` (Mali first).
+- Produces, as tokens: `--page`, `--paper`, `--face`, `--pressed`, `--ink`, `--muted`, `--line`, `--edge`, `--accent`, `--button`, `--button-ink`, `--sky`, `--ground`, `--wood`, `--wood-ink`, `--font-display` (Mali first).
 
-- [ ] Rewrite the palette test for the new pairs, adding `button-ink` on `button` and `wood-ink` on `wood`; the font test asks for Mali first in `--font-chrome`.
-- [ ] Run it: it fails.
-- [ ] Change the tokens; replace the two-tone bevel by one `--edge` line; make the window bar the card's heading, visible only when it is a real `h2`.
-- [ ] `npm test` passes; every page kind looks right in both themes at 390px and 1280px.
-- [ ] Commit.
+- [x] Rewrite the palette test for the new pairs, adding `button-ink` on `button` and `wood-ink` on `wood`; the font test asks for Mali first in `--font-display`.
+- [x] Run it: it fails.
+- [x] Change the tokens; replace the two-tone bevel by one `--edge` line; replace the window markup by `.card` and drop `window-bar.html`.
+- [x] `npm test` passes; every page kind looks right in both themes at 390px and 1280px.
+- [x] Commit.
 
 ### Task 4: The front page
 
@@ -91,12 +91,12 @@
 - `data/channels.yaml`: list of `{ name, url }`, in page order. `data/clips.yaml`: list of `{ id, title }`, newest first; `id` is the YouTube id.
 - A clip's picture is `assets/images/clips/<id>.jpg` when it exists, else YouTube's own picture fetched while building, else none.
 
-- [ ] Write `tests/home.test.mjs`, for all five homes: both spellings and both characters appear in `<main>`; the hero holds the four exact URLs in order, each an `<a>` with text and `rel=me`; the main button opens the YouTube channel; every clip of the data file links to `https://www.youtube.com/shorts/<id>`; the order of sections is hero, clips, cast, games, apps; the footer of every page holds the four URLs.
-- [ ] Run it: it fails.
-- [ ] Build the sections in that order.
-- [ ] Try a clip with an unknown id: the page builds, and the card has a title and a link.
-- [ ] `npm test` passes; no sideways scroll at 320px in any language.
-- [ ] Commit.
+- [x] Write `tests/home.test.mjs`, for all five homes: both spellings and both characters appear in `<main>`; the hero holds the four exact URLs in order, each an `<a>` with text and `rel=me`; the main button opens the YouTube channel; every clip of the data file links to `https://www.youtube.com/shorts/<id>`; the order of sections is hero, clips, cast, games, apps; the footer of every page holds the four URLs.
+- [x] Run it: it fails.
+- [x] Build the sections in that order.
+- [x] Try a clip with an unknown id: the page builds, and the card has a title and a link.
+- [x] `npm test` passes; no sideways scroll at 320px in any language.
+- [x] Commit.
 
 ### Task 5: Search and sharing
 
@@ -107,18 +107,18 @@
 **Interfaces:**
 - JSON-LD ids: `https://kidpeterpan.github.io/#website`, `#channel` (Organization), `#person`.
 
-- [ ] Write `tests/seo.test.mjs`: on every home the title and the description hold both spellings, the description is at most 160 characters, `og:image` is 1200×630, `WebSite.publisher` is `#channel`, `Organization.sameAs` equals the four URLs, `Person.sameAs` is only GitHub; every indexable page has exactly one canonical, equal to its own address, and is in the sitemap; the icon files exist.
-- [ ] Run it: it fails.
-- [ ] Write the tags.
-- [ ] `npm test` passes.
-- [ ] Commit.
+- [x] Write `tests/seo.test.mjs`: on every home the title and the description hold both spellings, the description is at most 160 characters, `og:image` is 1200×630, `WebSite.publisher` is `#channel`, `Organization.sameAs` equals the four URLs, `Person.sameAs` is only GitHub; every indexable page has exactly one canonical, equal to its own address, and is in the sitemap; the icon files exist.
+- [x] Run it: it fails.
+- [x] Write the tags.
+- [x] `npm test` passes.
+- [x] Commit.
 
 ### Task 6: Documents and the final look
 
 **Files:**
 - Modify: `CLAUDE.md`, `README.md`
 
-- [ ] Rewrite the parts on the look, the languages, the front page and the data files.
-- [ ] Production build into another folder; compare its URLs with the live site's.
-- [ ] Look at every page kind in both themes, at 320, 390 and 1280px; walk the header menus and the signpost by keyboard; check with reduced motion and with JavaScript off.
+- [x] Rewrite the parts on the look, the languages, the front page and the data files.
+- [x] Production build into another folder; compare its URLs with the live site's.
+- [x] Look at every page kind in both themes, at 320, 390 and 1280px; walk the header menus and the signpost by keyboard; check with reduced motion and with JavaScript off.
 - [ ] Commit. Show the owner a preview, and ask before any push.

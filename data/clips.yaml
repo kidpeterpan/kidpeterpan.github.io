@@ -1,0 +1,7 @@
+# Clips on the front page, newest first. To add one, copy the id from its address
+# (youtube.com/shorts/<id>) and give it a title. The picture comes from YouTube, unless
+# assets/images/clips/<id>.jpg is there.
+- id: TDi6oXLmgqM
+  title: "เล่าเรื่อง: คืนนั้นไฟดับทั้งซอย"
+- id: f6O6c51GsEI
+  title: "แจ้งข่าว: แบงก์ชาติกำชับธนาคารรับมือ AI โจมตีไซเบอร์"

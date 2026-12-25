@@ -37,13 +37,17 @@ function ratio(a, b) {
 }
 
 const TEXT_PAIRS = [
-  ['ink', 'paper'], ['ink', 'face'], ['muted', 'paper'], ['muted', 'face'],
-  ['accent', 'paper'], ['accent', 'face'], ['title-ink', 'title'],
-  ['term-ink', 'term-bg'], ['term-prompt', 'term-bg'],
+  ...['ink', 'muted', 'accent'].flatMap((fg) => ['page', 'paper', 'face'].map((bg) => [fg, bg])),
+  ...['pressed', 'sky', 'ground', 'kid', 'hana'].map((bg) => ['ink', bg]),
+  ['danger', 'paper'], ['danger', 'face'], ['button-ink', 'button'], ['wood-ink', 'wood'],
 ];
-const EDGE_PAIRS = [['edge', 'face'], ['edge', 'paper']];
+// Borders, and the focus ring wherever a control can stand.
+const EDGE_PAIRS = [
+  ...['page', 'paper', 'face'].map((bg) => ['edge', bg]),
+  ...['page', 'paper', 'sky', 'ground'].map((bg) => ['accent', bg]),
+];
 
-for (const [name, theme] of [['Default', light], ['Midnight', dark]]) {
+for (const [name, theme] of [['Day', light], ['Night', dark]]) {
   test(`palette contrast meets AA: ${name}`, () => {
     for (const [fg, bg] of TEXT_PAIRS) {
       assert.ok(theme[fg] && theme[bg], `missing token --${fg} or --${bg}`);
@@ -58,28 +62,17 @@ for (const [name, theme] of [['Default', light], ['Midnight', dark]]) {
   });
 }
 
-test('forced-colors keeps borders', () => {
-  const body = block(css, '@media (forced-colors: active)');
-  assert.ok(body, 'no @media (forced-colors: active) block');
-  assert.match(body, /\.out\b/);
-  assert.match(body, /\.in\b/);
-  assert.match(body, /border-color:\s*CanvasText/);
-});
-
-test('nothing is hidden without JS', () => {
+test('nothing waits for a script to appear, and motion asks first', () => {
+  assert.ok(!/\.reveal|anim-pre/.test(css), 'a rule hides content until a script runs');
   const noPref = block(css, '@media (prefers-reduced-motion: no-preference)') ?? '';
-  const hidden = [...css.matchAll(/([^{}]+)\{([^{}]*opacity:\s*0\b[^{}]*)\}/g)]
-    .filter((m) => m[1].includes('.reveal'));
-  for (const m of hidden) assert.match(m[1], /html\.anim-pre/, `rule hides .reveal without html.anim-pre: ${m[1].trim()}`);
-  const blinkRules = css.match(/animation:[^;]*blink[^;]*;/g) ?? [];
-  const inNoPref = noPref.match(/animation:[^;]*blink[^;]*;/g) ?? [];
-  assert.equal(blinkRules.length, inNoPref.length, 'blink animation used outside prefers-reduced-motion: no-preference');
+  const animations = (source) => (source.match(/animation:/g) ?? []).length;
+  assert.equal(animations(css), animations(noPref), 'an animation runs outside prefers-reduced-motion: no-preference');
 });
 
-test('high-contrast preference drops the stipple', () => {
-  const body = block(css, '@media (prefers-contrast: more)');
-  assert.ok(body, 'no @media (prefers-contrast: more) block');
-  assert.match(body, /body\s*\{[^}]*background-image:\s*none/);
+test("the channel's name is plain dark text for high contrast and forced colors", () => {
+  for (const query of ['@media (prefers-contrast: more)', '@media (forced-colors: active)']) {
+    assert.match(block(css, query) ?? '', /\.show-name\s*\{[^}]*-webkit-text-stroke:\s*0/, query);
+  }
 });
 
 // ---- review fixes (final review) ----
@@ -91,12 +84,12 @@ test('mobile menu panel is anchored to the header, not to the menu button', () =
   // Anchored to the button, the panel hung 91px off a 390px phone and 158px off a wrapped 481px header.
   assert.match(tabletBlock, /\.nav-mobile\s*\{[^}]*position:\s*static/, 'at <=900px .nav-mobile must be position:static');
   assert.match(tabletBlock, /\.site-header \.wrap\s*\{[^}]*position:\s*relative/);
-  assert.match(tabletBlock, /\.nav-mobile nav\s*\{[^}]*right:\s*var\(--gutter\)[^}]*z-index:\s*6/, 'panel must paint above later positioned window parts');
+  assert.match(tabletBlock, /\.nav-mobile nav\s*\{[^}]*right:\s*var\(--gutter\)[^}]*z-index:\s*6/, 'panel must paint above later positioned parts');
   assert.match(phoneBlock, /\.nav-mobile nav\s*\{[^}]*left:\s*var\(--gutter\)/, 'on phones the panel spans gutter to gutter (right comes from the <=900px rule)');
 });
 
-test('real-heading title bars wrap instead of truncating', () => {
-  assert.match(css, /h2\.win-title\s*\{[^}]*white-space:\s*normal/);
+test('a long heading wraps inside its card', () => {
+  assert.match(css, /\.card-title\s*\{[^}]*overflow-wrap:\s*anywhere/);
 });
 
 test('forced-colors keeps hover and current-page cues', () => {
@@ -105,18 +98,16 @@ test('forced-colors keeps hover and current-page cues', () => {
   assert.match(body, /aria-current="page"[^{]*\{[^}]*(text-decoration:\s*underline|border-width)/);
 });
 
-test('window chrome asks for IBM Plex Mono first', () => {
-  const root = block(css, ':root {') ?? '';
-  assert.match(root, /--font-chrome:\s*"IBM Plex Mono"/);
-  for (const sel of ['.win-title', '.btn,', '.brand', '.term {', '.route {']) {
+test('headings, buttons and the signpost ask for Mali first', () => {
+  assert.match(block(css, ':root {') ?? '', /--font-display:\s*"Mali"/);
+  for (const sel of [':is(h1, h2, h3)', '.btn,', '.brand {', '.signpost a {', '.route {']) {
     const i = css.indexOf(sel);
     assert.ok(i > -1, `selector ${sel} not found`);
-    const rule = css.slice(i, css.indexOf('}', i));
-    assert.ok(/font-chrome/.test(rule), `${sel} must use var(--font-chrome)`);
+    assert.match(css.slice(i, css.indexOf('}', i)), /font-display/, `${sel} must use var(--font-display)`);
   }
 });
 
-test('front panel wraps at every width instead of overflowing', () => {
+test('the header wraps at every width instead of overflowing', () => {
   const i = css.indexOf('.site-header .wrap {');
   assert.ok(i > -1);
   assert.match(css.slice(i, css.indexOf('}', i)), /flex-wrap:\s*wrap/, 'the header row must be allowed to wrap above 480px too');

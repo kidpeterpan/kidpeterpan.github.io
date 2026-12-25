@@ -1,6 +1,6 @@
 baseURL = 'https://kidpeterpan.github.io/'
 defaultContentLanguage = 'th'
-title = 'kidpeterpan'
+title = 'ไปเล่นตรงโน้นนะ'
 enableRobotsTXT = true
 enableGitInfo = true
 disableKinds = ['taxonomy', 'term', 'rss']
@@ -13,47 +13,51 @@ label = 'ไทย'
 weight = 1
 
 [languages.th.params]
-siteTitleFull = 'kidpeterpan — แอปเล็ก ๆ ฟรี ที่แก้ปัญหากวนใจ'
-description = 'แอปฟรี: ย้ายไฟล์ Android ไป Mac, ส่งออกโน้ต Obsidian เป็น EPUB และ PlayStation Remote Play ที่มี OCR หลายเอนจิน พร้อมแปลเป็นไทยหรืออังกฤษ'
+siteTitleFull = 'ไปเล่นตรงโน้นนะ (pailentongnonna): คลิปและเกมของคิดกับฮานะ'
+description = 'ไปเล่นตรงโน้นนะ (pailentongnonna) ช่องของคิดกับฮานะ (Kid and Hana) มีเรื่องเล่า ข่าว และเกมเล่นฟรี ตามได้ทาง YouTube, TikTok, Facebook และ X'
 
 [languages.en]
 locale = 'en-US'
 label = 'English'
+title = 'pailentongnonna'
 weight = 2
 
 [languages.en.params]
-siteTitleFull = 'kidpeterpan — small, free apps that fix annoying problems'
-description = 'Free apps: Android-to-Mac transfer, Obsidian EPUB export, and PlayStation Remote Play with multiple OCR engines and Thai/English output.'
+siteTitleFull = 'pailentongnonna (ไปเล่นตรงโน้นนะ): clips and games by Kid and Hana'
+description = 'pailentongnonna (ไปเล่นตรงโน้นนะ) is the Thai channel of Kid and Hana: stories, news and free games. Follow on YouTube, TikTok, Facebook and X.'
 
 [languages.zh-cn]
 locale = 'zh-CN'
 label = '简体中文'
+title = 'pailentongnonna'
 weight = 3
 hasCJKLanguage = true
 
 [languages.zh-cn.params]
-siteTitleFull = 'kidpeterpan — 解决烦心小事的免费小应用'
-description = '免费应用：Android 到 Mac 的文件传输、Obsidian 导出 EPUB，以及支持多种 OCR 引擎、可输出泰语/英语翻译的 PlayStation Remote Play。'
+siteTitleFull = 'pailentongnonna (ไปเล่นตรงโน้นนะ)：Kid 和 Hana 的短片与游戏'
+description = 'pailentongnonna (ไปเล่นตรงโน้นนะ) 是 Kid 和 Hana 的泰语频道：故事、新闻和免费小游戏。欢迎在 YouTube、TikTok、Facebook 和 X 上关注。'
 
 [languages.ja]
 locale = 'ja-JP'
 label = '日本語'
+title = 'pailentongnonna'
 weight = 4
 hasCJKLanguage = true
 
 [languages.ja.params]
-siteTitleFull = 'kidpeterpan — 小さな悩みを解決する、無料の小さなアプリ'
-description = '無料アプリ：Android から Mac へのファイル転送、Obsidian の EPUB 書き出し、複数の OCR エンジンとタイ語/英語の翻訳表示に対応した PlayStation Remote Play。'
+siteTitleFull = 'pailentongnonna (ไปเล่นตรงโน้นนะ)：Kid と Hana の動画とゲーム'
+description = 'pailentongnonna (ไปเล่นตรงโน้นนะ) は Kid と Hana のタイ語チャンネル。お話、ニュース、無料のゲーム。YouTube、TikTok、Facebook、X でフォローできます。'
 
 [languages.ko]
 locale = 'ko-KR'
 label = '한국어'
+title = 'pailentongnonna'
 weight = 5
 hasCJKLanguage = true
 
 [languages.ko.params]
-siteTitleFull = 'kidpeterpan — 사소한 불편을 해결하는 작고 무료인 앱'
-description = '무료 앱: Android에서 Mac으로 파일 전송, Obsidian EPUB 내보내기, 여러 OCR 엔진과 태국어/영어 번역 출력을 지원하는 PlayStation Remote Play.'
+siteTitleFull = 'pailentongnonna (ไปเล่นตรงโน้นนะ): Kid와 Hana의 영상과 게임'
+description = 'pailentongnonna (ไปเล่นตรงโน้นนะ)는 Kid와 Hana의 태국어 채널입니다. 이야기, 뉴스, 무료 게임을 만나 보세요. YouTube, TikTok, Facebook, X에서 팔로우하세요.'
 
 [markup]
   [markup.goldmark.parser]

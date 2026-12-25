@@ -16,6 +16,9 @@ needs = 'A computer or a phone, held either way'
 game_language = 'Thai'
 download = 'About 4 MB'
 
+[params.pitch]
+th = 'ขี่มอเตอร์ไซค์ส่งข้าวเย็นข้ามกรุงด้วยปุ่มเดียว มีเจ็ดเส้นทางจากง่ายไปยาก ทั้งสะพานข้ามคลอง หลุม และถนนที่ขุดค้างไว้ อย่าให้อาหารหก'
+
 [[params.controls]]
 keys = ['Space']
 does = 'Hold it to go, let go to slow down. ↑, → or a held mouse button work too'

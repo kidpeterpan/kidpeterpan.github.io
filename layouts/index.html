@@ -1,94 +1,89 @@
 {{ define "main" }}
-  <main class="wrap home">
-    <section class="win term-win out" aria-labelledby="win-term">
-      {{ partial "window-bar.html" (dict "id" "win-term" "title" (i18n "home_term_title") "tag" "p") }}
-      <div class="term in">
-        <p class="term-line" aria-hidden="true"><span class="prompt">kidpeterpan@home</span>:~$ cat README</p>
-        <h1 class="reveal">{{ i18n "home_title" }}</h1>
-        <p class="reveal d1">{{ i18n "home_lead" }}</p>
-        <p class="term-line" aria-hidden="true"><span class="prompt">kidpeterpan@home</span>:~$ <span class="cursor"></span></p>
+  {{ $english := partial "english-site.html" . }}
+  {{ $youtube := (index hugo.Data.channels 0).url }}
+
+  <main class="home">
+    <section class="hero" aria-labelledby="hero-title">
+      {{ partial "scene.html" . }}
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="show-name" lang="th"><span>ไปเล่น</span><span>ตรงโน้นนะ</span></span>
+            <span class="show-handle">pailentongnonna</span>
+          </h1>
+          <p class="hero-lead">{{ i18n "hero_lead" }}</p>
+          <a class="btn" href="{{ $youtube }}" target="_blank" rel="me noopener">{{ i18n "hero_button" }}</a>
+        </div>
+        <div class="hero-cast">
+          {{ partial "shot-picture.html" (dict "image" (resources.Get "images/cast/kid-and-hana.png") "alt" (i18n "cast_alt") "width" 1000 "hero" true) }}
+        </div>
+        {{ partial "signpost.html" . }}
       </div>
     </section>
 
-    {{ $english := partial "english-site.html" . }}
-    {{/* The mini apps and the games are in English on every home page, so they carry its language. */}}
-    {{ $englishOnly := "" }}
-    {{ if ne site.Language.Lang $english.Language.Lang }}{{ $englishOnly = printf `lang="%s"` $english.Language.Locale }}{{ end }}
+    <div class="wrap home-sections">
+      <section class="clips" aria-labelledby="clips-title">
+        <div>
+          <h2 id="clips-title">{{ i18n "clips_title" }}</h2>
+          <p class="section-lead">{{ i18n "clips_lead" }}</p>
+          <a class="text-link" href="{{ $youtube }}/shorts" target="_blank" rel="noopener">{{ i18n "clips_all" }}</a>
+        </div>
+        {{ partial "clip-list.html" . }}
+      </section>
 
-    {{/* Products in English order, each mapped to its translation in the current language. */}}
-    {{ $products := slice }}
-    {{ range sort (where $english.RegularPages "Layout" "project") "Params.order" }}
-      {{ range where .AllTranslations "Language.Lang" site.Language.Lang }}{{ $products = $products | append . }}{{ end }}
-    {{ end }}
-    <div class="product-rows reveal d2" id="apps">
-      {{ range $index, $product := $products }}
-        {{ $facts := partial "product-params.html" . }}
-        {{ $winID := printf "win-%s" .File.ContentBaseName }}
-        <article class="win product-row out" aria-labelledby="{{ $winID }}">
-          {{ partial "window-bar.html" (dict "id" $winID "title" (printf "%s — %s" .Title .Params.eyebrow) "tag" "p") }}
-          <div class="win-body">
-            <div class="well in product-row-grid">
-              <div class="product-row-copy">
-                <p class="eyebrow">{{ .Params.eyebrow }}</p>
-                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-                <p class="product-row-pitch">{{ .Params.card_pitch }}</p>
+      <section class="meet" aria-labelledby="meet-title">
+        <h2 id="meet-title">{{ i18n "meet_title" }}</h2>
+        {{ partial "people.html" . }}
+      </section>
+
+      <section class="games" aria-labelledby="games-title">
+        <h2 id="games-title">{{ i18n "nav_games" }}</h2>
+        <p class="section-lead">{{ i18n "games_lead" }}</p>
+        {{ partial "game-list.html" (dict "games" ($english.GetPage "/games").RegularPages "heading" "h3") }}
+      </section>
+
+      <section class="apps" id="apps" aria-labelledby="apps-title">
+        <h2 id="apps-title">{{ i18n "apps_title" }}</h2>
+        <p class="section-lead">{{ i18n "apps_lead" }}</p>
+        <div class="product-cards">
+          {{/* In English order, each product mapped to its translation in the current language. */}}
+          {{ range sort (where $english.RegularPages "Layout" "project") "Params.order" }}
+            {{ range where .AllTranslations "Language.Lang" site.Language.Lang }}
+              {{ $facts := partial "product-params.html" . }}
+              <article class="card product-card">
+                <a class="product-card-shot" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+                  {{ partial "shot.html" (dict "page" . "src" $facts.hero_image "alt" "" "width" 720) }}
+                </a>
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p>{{ .Params.card_pitch }}</p>
                 {{ partial "route.html" . }}
-                <div class="actions product-row-actions">
-                  <a class="btn" href="{{ $facts.cta.url }}">{{ $facts.cta.label }}</a>
+                <div class="actions">
+                  <a class="btn-ghost" href="{{ $facts.cta.url }}">{{ $facts.cta.label }}</a>
                   <a class="text-link" href="{{ .RelPermalink }}">{{ i18n "product_how" }}</a>
                 </div>
-              </div>
-              <a class="product-row-shot" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
-                {{ partial "shot.html" (dict
-                  "page" .
-                  "src" $facts.hero_image
-                  "alt" ""
-                  "width" 1200
-                  "hero" (eq $index 0)
-                ) }}
+              </article>
+            {{ end }}
+          {{ end }}
+        </div>
+        <p class="about-line">{{ i18n "about_line" (dict "url" site.Params.github) | safeHTML }}</p>
+      </section>
+
+      <section class="mini-apps" aria-labelledby="mini-apps-title">
+        <h2 id="mini-apps-title">{{ i18n "nav_mini_apps" }}</h2>
+        <p class="section-lead">{{ i18n "mini_apps_lead" }}</p>
+        <ul class="mini-app-list">
+          {{ range sort (where ($english.GetPage "/apps").RegularPages "Params.home_hidden" "ne" true) "Params.order" }}
+            {{ $words := partial "card-text.html" . }}
+            <li>
+              <a href="{{ .RelPermalink }}">
+                <span class="app-icon" aria-hidden="true">{{ .Params.icon | default "🔧" }}</span>
+                <strong{{ with $words.title_lang }} lang="{{ . }}"{{ end }}>{{ $words.title }}</strong>
+                <span{{ with $words.text_lang }} lang="{{ . }}"{{ end }}>{{ $words.text }}</span>
               </a>
-            </div>
-          </div>
-        </article>
-      {{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </section>
     </div>
-
-    {{ with $english.GetPage "/apps" }}
-      <section class="win mini-apps out" {{ $englishOnly | safeHTMLAttr }} aria-labelledby="win-mini-apps">
-        {{ partial "window-bar.html" (dict "id" "win-mini-apps" "title" (i18n "mini_apps_window" (dict "title" .Title)) "tag" "p") }}
-        <div class="win-body">
-          <div class="well in">
-            <h2>{{ .Title }}</h2>
-            <p>{{ .Description }}</p>
-            <ul class="mini-app-list">
-              {{ range sort (where .RegularPages "Params.home_hidden" "ne" true) "Params.order" }}
-                <li>
-                  <a href="{{ .RelPermalink }}"{{ with .Params.content_lang }} lang="{{ . }}"{{ end }}>
-                    <span class="app-icon" aria-hidden="true">{{ .Params.icon | default "🔧" }}</span>
-                    <strong>{{ .Title }}</strong>
-                    <span>{{ .Description }}</span>
-                  </a>
-                </li>
-              {{ end }}
-            </ul>
-          </div>
-        </div>
-      </section>
-    {{ end }}
-
-    {{ with $english.GetPage "/games" }}
-      <section class="win games out" {{ $englishOnly | safeHTMLAttr }} aria-labelledby="win-games">
-        {{ partial "window-bar.html" (dict "id" "win-games" "title" (i18n "mini_apps_window" (dict "title" .Title)) "tag" "p") }}
-        <div class="win-body">
-          <div class="well in">
-            <h2>{{ .Title }}</h2>
-            <p>{{ .Description }}</p>
-            {{ partial "game-list.html" (dict "games" .RegularPages "heading" "h3") }}
-          </div>
-        </div>
-      </section>
-    {{ end }}
-
-    <p class="about-line in">{{ i18n "about_line" (dict "url" site.Params.github) | safeHTML }}</p>
   </main>
 {{ end }}

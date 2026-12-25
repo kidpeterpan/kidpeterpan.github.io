@@ -1,0 +1,10 @@
+{{- /* The four channels, at the foot of every page. */ -}}
+<section class="follow" aria-labelledby="follow-title">
+  <h2 id="follow-title">{{ i18n "follow_title" }}</h2>
+  <p>{{ i18n "follow_lead" }}</p>
+  <ul>
+    {{- range hugo.Data.channels }}
+    <li><a class="btn-ghost" href="{{ .url }}" target="_blank" rel="me noopener">{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+</section>

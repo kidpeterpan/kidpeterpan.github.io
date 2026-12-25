@@ -1,0 +1,12 @@
+{{- /* Kid and Hana. Their names and words are in i18n/<language>.toml. */ -}}
+<div class="people">
+  {{- range slice "kid" "hana" }}
+  <article class="person person-{{ . }}">
+    {{ partial "shot-picture.html" (dict "image" (resources.Get (printf "images/cast/%s.png" .)) "alt" (i18n (printf "%s_alt" .)) "width" 560) }}
+    <div class="person-copy">
+      <h3>{{ i18n (printf "%s_name" .) | safeHTML }}</h3>
+      <p>{{ i18n (printf "%s_bio" .) }}</p>
+    </div>
+  </article>
+  {{- end }}
+</div>

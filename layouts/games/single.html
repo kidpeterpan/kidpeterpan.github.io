@@ -2,44 +2,39 @@
 {{ define "main" }}
   {{ $play := printf "%splay/" .RelPermalink }}
   <main class="wrap page-body">
-    <section class="win game-page out reveal" aria-labelledby="win-game-title">
-      {{ partial "window-bar.html" (dict "id" "win-game-title" "title" .Title "tag" "p") }}
-      <div class="win-body">
-        <div class="well in">
-          <a href="{{ "/games/" | relURL }}" class="back-link"><span class="arr" aria-hidden="true">←</span> {{ .Parent.Title }}</a>
-          <header class="article-head">
-            <h1>{{ .Title }}</h1>
-            {{ if .Params.native_title }}<p class="native-title" lang="{{ .Params.native_lang }}">{{ .Params.native_title }}</p>{{ end }}
-            <p class="desc">{{ .Description }}</p>
-          </header>
+    <section class="card game-page">
+      <a href="{{ "/games/" | relURL }}" class="back-link"><span aria-hidden="true">←</span> {{ .Parent.Title }}</a>
+      <header class="article-head">
+        <h1>{{ .Title }}</h1>
+        {{ if .Params.native_title }}<p class="native-title" lang="{{ .Params.native_lang }}">{{ .Params.native_title }}</p>{{ end }}
+        <p class="desc">{{ .Description }}</p>
+      </header>
 
-          <a class="game-cover" href="{{ $play }}" tabindex="-1" aria-hidden="true">
-            {{ partial "shot.html" (dict "page" . "src" .Params.cover "alt" "" "width" 1600 "hero" true) }}
-          </a>
-          <div class="actions">
-            <a class="btn" href="{{ $play }}">Play {{ .Title }}</a>
-          </div>
-
-          <dl class="facts">
-            <div><dt>Price</dt><dd>Free</dd></div>
-            <div><dt>Needs</dt><dd>{{ .Params.needs }}</dd></div>
-            <div><dt>Language</dt><dd>{{ .Params.game_language }}</dd></div>
-            <div><dt>Download</dt><dd>{{ .Params.download }}</dd></div>
-          </dl>
-
-          <div class="prose">{{ .Content }}</div>
-
-          {{ $touch := .Params.touch_controls }}
-          {{ with .Params.controls }}
-            <h2 class="controls-title">{{ if $touch }}Controls on a computer{{ else }}Controls{{ end }}</h2>
-            {{ template "game-controls" (dict "rows" . "lang" "") }}
-          {{ end }}
-          {{ with $touch }}
-            <h2 class="controls-title">Controls on a phone</h2>
-            {{ template "game-controls" (dict "rows" . "lang" $.Params.native_lang) }}
-          {{ end }}
-        </div>
+      <a class="game-cover" href="{{ $play }}" tabindex="-1" aria-hidden="true">
+        {{ partial "shot.html" (dict "page" . "src" .Params.cover "alt" "" "width" 1600 "hero" true) }}
+      </a>
+      <div class="actions">
+        <a class="btn" href="{{ $play }}">Play {{ .Title }}</a>
       </div>
+
+      <dl class="facts">
+        <div><dt>Price</dt><dd>Free</dd></div>
+        <div><dt>Needs</dt><dd>{{ .Params.needs }}</dd></div>
+        <div><dt>Language</dt><dd>{{ .Params.game_language }}</dd></div>
+        <div><dt>Download</dt><dd>{{ .Params.download }}</dd></div>
+      </dl>
+
+      <div class="prose">{{ .Content }}</div>
+
+      {{ $touch := .Params.touch_controls }}
+      {{ with .Params.controls }}
+        <h2 class="controls-title">{{ if $touch }}Controls on a computer{{ else }}Controls{{ end }}</h2>
+        {{ template "game-controls" (dict "rows" . "lang" "") }}
+      {{ end }}
+      {{ with $touch }}
+        <h2 class="controls-title">Controls on a phone</h2>
+        {{ template "game-controls" (dict "rows" . "lang" $.Params.native_lang) }}
+      {{ end }}
     </section>
   </main>
 {{ end }}
