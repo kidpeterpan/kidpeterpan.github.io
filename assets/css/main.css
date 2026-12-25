@@ -1012,8 +1012,12 @@ html[data-theme="dark"] .hero::before {
 .mini-app-list a:hover { background: var(--face); }
 .mini-app-list a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 
-@media (max-width: 900px) {
+/* Three clips leave no room for the heading beside them on a smaller screen. */
+@media (max-width: 1150px) {
   .clips { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
   .people { grid-template-columns: 1fr; }
   .product-cards { grid-template-columns: 1fr; }
 }
