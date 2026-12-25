@@ -16,7 +16,7 @@ const page = (path) => {
 
 test('every game is on /games/ and on the homepage', () => {
   assert.ok(GAMES.length > 0);
-  for (const path of ['/', '/games/']) for (const name of GAMES) assert.match(page(path), new RegExp(`href=${q}/games/${name}/`), `${path} lacks ${name}`);
+  for (const path of ['/', '/en/', '/games/']) for (const name of GAMES) assert.match(page(path), new RegExp(`href=${q}/games/${name}/`), `${path} lacks ${name}`);
 });
 
 for (const name of GAMES) {

@@ -15,7 +15,7 @@ const cls = (name) => new RegExp(`class=${q}[^"'>]*\\b${name}\\b`);
 const count = (html, re) => (html.match(new RegExp(re.source, 'g')) || []).length;
 
 test('shell: skip link, front panel, palette toggle, status bar', () => {
-  const html = page('/');
+  const html = page('/en/');
   assert.match(html, new RegExp(`<body><a class=${q}skip-link`), 'skip link must be the first thing in <body>');
   assert.equal(count(html, /<header\b/), 1);
   const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
@@ -45,7 +45,7 @@ test('window-bar renders a labelled window', () => {
 });
 
 test('home: one h1 in the terminal, a window per product, screenshots kept', () => {
-  const html = page('/');
+  const html = page('/en/');
   assert.equal(count(html, /<h1\b/), 1);
   assert.match(html, new RegExp(`class=${q}[^"'>]*\\bterm\\b[^>]*>(?:(?!</section>)[\\s\\S])*?<h1\\b`), 'the h1 must sit inside the .term block');
   assert.ok(html.includes('kidpeterpan@home</span>:~$ cat README') || html.includes('kidpeterpan@home:~$ cat README'), 'hero must open with the cat README prompt');

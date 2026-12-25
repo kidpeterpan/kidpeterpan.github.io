@@ -10,9 +10,14 @@
       </div>
     </section>
 
+    {{ $english := partial "english-site.html" . }}
+    {{/* The mini apps and the games are in English on every home page, so they carry its language. */}}
+    {{ $englishOnly := "" }}
+    {{ if ne site.Language.Lang $english.Language.Lang }}{{ $englishOnly = printf `lang="%s"` $english.Language.Locale }}{{ end }}
+
     {{/* Products in English order, each mapped to its translation in the current language. */}}
     {{ $products := slice }}
-    {{ range sort (where hugo.Sites.Default.RegularPages "Layout" "project") "Params.order" }}
+    {{ range sort (where $english.RegularPages "Layout" "project") "Params.order" }}
       {{ range where .AllTranslations "Language.Lang" site.Language.Lang }}{{ $products = $products | append . }}{{ end }}
     {{ end }}
     <div class="product-rows reveal d2" id="apps">
@@ -48,8 +53,8 @@
       {{ end }}
     </div>
 
-    {{ with hugo.Sites.Default.GetPage "/apps" }}
-      <section class="win mini-apps out"{{ if ne site.Language.Locale hugo.Sites.Default.Language.Locale }} lang="{{ hugo.Sites.Default.Language.Locale }}"{{ end }} aria-labelledby="win-mini-apps">
+    {{ with $english.GetPage "/apps" }}
+      <section class="win mini-apps out" {{ $englishOnly | safeHTMLAttr }} aria-labelledby="win-mini-apps">
         {{ partial "window-bar.html" (dict "id" "win-mini-apps" "title" (i18n "mini_apps_window" (dict "title" .Title)) "tag" "p") }}
         <div class="win-body">
           <div class="well in">
@@ -71,8 +76,8 @@
       </section>
     {{ end }}
 
-    {{ with hugo.Sites.Default.GetPage "/games" }}
-      <section class="win games out"{{ if ne site.Language.Locale hugo.Sites.Default.Language.Locale }} lang="{{ hugo.Sites.Default.Language.Locale }}"{{ end }} aria-labelledby="win-games">
+    {{ with $english.GetPage "/games" }}
+      <section class="win games out" {{ $englishOnly | safeHTMLAttr }} aria-labelledby="win-games">
         {{ partial "window-bar.html" (dict "id" "win-games" "title" (i18n "mini_apps_window" (dict "title" .Title)) "tag" "p") }}
         <div class="win-body">
           <div class="well in">

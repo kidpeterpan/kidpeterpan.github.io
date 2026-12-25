@@ -1,6 +1,7 @@
 +++
 title = 'open-mtp-client'
 description = 'Android phone not showing up on your Mac? open-mtp-client is a free Mac app that copies files both ways and tells you what is wrong when it can’t connect.'
+url = '/open-mtp-client/'
 date = '2026-10-19T00:00:00+07:00'
 layout = 'project'
 images = ['main.png']

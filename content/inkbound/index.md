@@ -1,6 +1,7 @@
 +++
 title = 'Inkbound'
 description = 'Read your Obsidian notes on an e-ink reader. Inkbound is a free Obsidian plugin that exports a note, a folder or linked notes as an EPUB book.'
+url = '/inkbound/'
 date = '2026-10-19T00:00:00+07:00'
 layout = 'project'
 images = ['export-menu.png']

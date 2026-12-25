@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PRODUCTS, attr, i18nValue, languages, page, prefix, q, read } from './helpers/i18n.mjs';
+import { PRODUCTS, attr, homePath, i18nValue, languages, notFoundPath, page, productPath, q, read } from './helpers/i18n.mjs';
 
 // [{ tag, lang, href, current, label }] for the switcher in <header>.
 function switcherItems(html) {
@@ -18,12 +18,14 @@ function switcherItems(html) {
 
 test('the language switcher lists every language, marks the current one, and links to the translation', () => {
   const langs = languages();
-  // [page path, language of that page, the same page's path without prefix ('' = home); null = it has no translations]
+  // [page path, language of that page, where the switcher leads in another language]
   const cases = [];
-  for (const { lang } of langs) for (const base of ['', ...PRODUCTS.map((n) => `${n}/`)]) cases.push([`${prefix(lang)}/${base}`, lang, base]);
-  cases.push(['/apps/', 'en', null], ['/apps/mortgage/', 'en', null], ['/404.html', 'en', null]);
-  for (const { lang } of langs.filter((l) => l.lang !== 'en')) cases.push([`/${lang}/404.html`, lang, null]);
-  for (const [path, here, base] of cases) {
+  for (const { lang } of langs) {
+    cases.push([homePath(lang), lang, homePath], [notFoundPath(lang), lang, homePath]);
+    for (const name of PRODUCTS) cases.push([productPath(lang, name), lang, (other) => productPath(other, name)]);
+  }
+  for (const path of ['/apps/', '/apps/mortgage/', '/games/']) cases.push([path, 'en', homePath]);
+  for (const [path, here, target] of cases) {
     const items = switcherItems(page(path));
     assert.deepEqual(items.map((i) => i.label), langs.map((l) => l.name), `${path}: language names and order`);
     for (const [i, l] of langs.entries()) {
@@ -33,8 +35,7 @@ test('the language switcher lists every language, marks the current one, and lin
         assert.ok(item.current && item.tag === 'span' && !item.href, `${path}: ${l.lang} is the current language, a span`);
       } else {
         assert.ok(!item.current && item.tag === 'a', `${path}: ${l.lang} is a link`);
-        const want = base === null ? `${prefix(l.lang)}/` : `${prefix(l.lang)}/${base}`;
-        assert.equal(item.href, want, `${path}: link to ${l.lang}`);
+        assert.equal(item.href, target(l.lang), `${path}: link to ${l.lang}`);
       }
     }
   }
@@ -44,7 +45,7 @@ test('palette names come from i18n, not from theme.js', () => {
   const js = read('static/js/theme.js');
   assert.ok(!js.includes('Midnight') && !js.includes('Default'), 'theme.js must not hold palette names');
   for (const { lang } of languages()) {
-    const html = page(`${prefix(lang)}/`);
+    const html = page(homePath(lang));
     const toggle = (html.match(/<button\b[^>]*theme-toggle[\s\S]*?<\/button>/) || [''])[0];
     const tag = toggle.match(/<button\b([^>]*)>/)[1];
     const light = i18nValue(lang, 'palette_default');
@@ -68,7 +69,7 @@ test('settings controls are at least 44px, with a focus ring', () => {
 
 test('the settings menu is the last thing in the header and holds the languages and the palette', () => {
   for (const { lang } of languages()) {
-    const html = page(`${prefix(lang)}/`);
+    const html = page(homePath(lang));
     const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
     const menu = (header.match(new RegExp(`<details class=${q}settings${q}[\\s\\S]*?</details>`)) || [''])[0];
     assert.match(menu, new RegExp(`<summary\\b[^>]*aria-label=(?:"${i18nValue(lang, 'settings_label')}"|${i18nValue(lang, 'settings_label')}[\\s>])`), `${lang}: the gear button has a name`);
@@ -86,14 +87,14 @@ test('the header keeps its original sticky behaviour at every width', () => {
 
 test('404 pages carry no hreflang alternates and no cross-language canonical', () => {
   for (const { lang } of languages()) {
-    const html = page(`${prefix(lang)}/404.html`);
+    const html = page(notFoundPath(lang));
     assert.ok(!/hreflang=/.test(html.replace(/<nav[^>]*\blang-switch\b[\s\S]*?<\/nav>/, '')), `${lang}: 404 has hreflang`);
   }
 });
 
-test('JSON-LD @id values point at the English home, one Person and one WebSite for all languages', () => {
+test('JSON-LD @id values point at the front page, one Person and one WebSite for all languages', () => {
   for (const { lang } of languages()) {
-    const html = page(`${prefix(lang)}/`);
+    const html = page(homePath(lang));
     assert.ok(html.includes('"@id":"https://kidpeterpan.github.io/#person"'), `${lang}: Person @id`);
     assert.ok(html.includes('"@id":"https://kidpeterpan.github.io/#website"'), `${lang}: WebSite @id`);
   }

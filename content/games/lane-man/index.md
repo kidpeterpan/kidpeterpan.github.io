@@ -2,6 +2,7 @@
 title = 'LANE MAN'
 date = '2026-12-24T12:00:00+07:00'
 description = 'Deliver dinner across Bangkok on a small motorbike with one button. Seven rides from easy to hard, over canal bridges, potholes and dug-up streets. Do not spill the food.'
+url = '/games/lane-man/'
 images = ['cover.jpg']
 
 [params]

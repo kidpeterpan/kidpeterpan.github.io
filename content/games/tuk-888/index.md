@@ -2,6 +2,7 @@
 title = 'Tuk-Tuk 888'
 date = '2026-12-24T00:00:00+07:00'
 description = 'Drift a Bangkok tuk-tuk from Sanam Luang to the Democracy Monument and back. Three laps against the clock, or just drive around the city.'
+url = '/games/tuk-888/'
 images = ['cover.jpg']
 
 [params]

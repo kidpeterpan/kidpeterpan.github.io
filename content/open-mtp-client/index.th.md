@@ -1,6 +1,7 @@
 +++
 title = 'open-mtp-client'
 description = 'มือถือ Android ไม่ขึ้นบน Mac? open-mtp-client เป็นแอป Mac ฟรีที่คัดลอกไฟล์ได้สองทาง และบอกให้รู้ว่าติดปัญหาตรงไหนเมื่อเชื่อมต่อไม่ได้'
+url = '/th/open-mtp-client/'
 date = '2026-10-19T00:00:00+07:00'
 layout = 'project'
 

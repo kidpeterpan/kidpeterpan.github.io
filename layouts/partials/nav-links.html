@@ -9,8 +9,8 @@
 {{- $links := slice -}}
 {{- if .full -}}
   {{- $links = $links | append
-    (dict "label" "open-mtp-client" "url" ("/open-mtp-client/" | relLangURL))
-    (dict "label" "Inkbound" "url" ("/inkbound/" | relLangURL))
+    (dict "label" "open-mtp-client" "url" (site.GetPage "/open-mtp-client").RelPermalink)
+    (dict "label" "Inkbound" "url" (site.GetPage "/inkbound").RelPermalink)
   -}}
 {{- else -}}
   {{- $links = $links | append (dict "label" (i18n "nav_apps") "url" ("/#apps" | relLangURL) "section" "products") -}}
@@ -20,7 +20,7 @@
   (dict "label" (i18n "nav_games") "url" ("/games/" | relURL) "section" "games" "english" true)
 -}}
 {{- if .full }}{{ $links = $links | append (dict "label" "GitHub" "url" site.Params.github) }}{{ end -}}
-{{- $defaultLocale := hugo.Sites.Default.Language.Locale -}}
+{{- $englishLocale := (partial "english-site.html" .page).Language.Locale -}}
 {{- range $links }}
-  <a href="{{ .url }}"{{ if eq .url $page.RelPermalink }} aria-current="page"{{ else if and .section (eq .section $section) }} aria-current="true"{{ end }}{{ if and .english (ne site.Language.Locale $defaultLocale) }} lang="{{ $defaultLocale }}"{{ end }}>{{ .label }}</a>
+  <a href="{{ .url }}"{{ if eq .url $page.RelPermalink }} aria-current="page"{{ else if and .section (eq .section $section) }} aria-current="true"{{ end }}{{ if and .english (ne site.Language.Locale $englishLocale) }} lang="{{ $englishLocale }}"{{ end }}>{{ .label }}</a>
 {{- end }}

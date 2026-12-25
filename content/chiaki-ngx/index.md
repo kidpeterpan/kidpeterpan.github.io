@@ -1,6 +1,7 @@
 +++
 title = 'chiaki-ngx'
 description = 'Need game subtitles translated in PlayStation Remote Play? chiaki-ngx offers multiple OCR engines and Thai or English output.'
+url = '/chiaki-ngx/'
 date = '2026-11-25T00:00:00+07:00'
 layout = 'project'
 images = ['translator-overlay-thai.jpg']

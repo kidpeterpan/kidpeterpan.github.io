@@ -21,8 +21,11 @@ export function languages() {
   }));
 }
 
-// URL prefix of a language: '' for English, '/ja' for Japanese.
-export const prefix = (lang) => (lang === 'en' ? '' : `/${lang}`);
+// Where each language keeps its pages. Thai is the default language, so its home is the root.
+// English pages other than the home have no prefix: those addresses were live before Thai took the root.
+export const homePath = (lang) => (lang === 'th' ? '/' : `/${lang}/`);
+export const productPath = (lang, name) => (lang === 'en' ? `/${name}/` : `/${lang}/${name}/`);
+export const notFoundPath = (lang) => `${homePath(lang)}404.html`;
 
 // HTML of one emitted page, by its path.
 export function page(path) {

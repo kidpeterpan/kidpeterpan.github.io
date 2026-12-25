@@ -8,8 +8,8 @@
           <p>{{ i18n "notfound_body" }}</p>
           <div class="actions">
             <a class="btn" href="{{ "/" | relLangURL }}">{{ i18n "notfound_home" }}</a>
-            <a class="btn-ghost" href="{{ "/open-mtp-client/" | relLangURL }}">open-mtp-client</a>
-            <a class="btn-ghost" href="{{ "/inkbound/" | relLangURL }}">Inkbound</a>
+            <a class="btn-ghost" href="{{ (site.GetPage "/open-mtp-client").RelPermalink }}">open-mtp-client</a>
+            <a class="btn-ghost" href="{{ (site.GetPage "/inkbound").RelPermalink }}">Inkbound</a>
           </div>
         </div>
       </div>

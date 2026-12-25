@@ -1,6 +1,7 @@
 +++
 title = 'chiaki-ngx'
 description = 'ต้องการแปลซับไตเติลเกมใน PlayStation Remote Play? chiaki-ngx มี OCR หลายเอนจิน และแปลเป็นไทยหรืออังกฤษได้'
+url = '/th/chiaki-ngx/'
 date = '2026-11-25T00:00:00+07:00'
 layout = 'project'
 

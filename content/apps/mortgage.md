@@ -3,6 +3,7 @@ title = 'คำนวณค่างวดผ่อนบ้าน (Mortgage Cal
 date = '2026-08-27T00:00:00+07:00'
 draft = false
 description = 'คำนวณค่างวดผ่อนบ้าน รองรับอัตราแบบรายงวด (fix / MRR / MLR / MOR) และการผ่อนเพิ่มต่อเดือน'
+url = '/apps/mortgage/'
 tags = ['tools', 'finance']
 [params]
 order = 1

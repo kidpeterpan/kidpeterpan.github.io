@@ -6,9 +6,9 @@
   repo_url, license, order, images, cta.url ... live in the English file).
 */ -}}
 {{- $params := .Params -}}
-{{- $default := hugo.Sites.Default.Language.Lang -}}
-{{- if ne .Language.Lang $default -}}
-  {{- range where .AllTranslations "Language.Lang" $default -}}
+{{- $english := (partial "english-site.html" .).Language.Lang -}}
+{{- if ne .Language.Lang $english -}}
+  {{- range where .AllTranslations "Language.Lang" $english -}}
     {{- $params = merge .Params $params -}}
   {{- end -}}
 {{- end -}}

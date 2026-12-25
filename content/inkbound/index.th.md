@@ -1,6 +1,7 @@
 +++
 title = 'Inkbound'
 description = 'อ่านโน้ต Obsidian บนเครื่องอ่านอีบุ๊กแบบ e-ink Inkbound เป็นปลั๊กอิน Obsidian ฟรีที่ส่งออกโน้ต โฟลเดอร์ หรือโน้ตที่ลิงก์กันเป็นหนังสือ EPUB'
+url = '/th/inkbound/'
 date = '2026-10-19T00:00:00+07:00'
 layout = 'project'
 

@@ -1,13 +1,13 @@
 {
   "/": {
-    "h1": "Small apps that fix annoying problems.",
+    "h1": "แอปเล็ก ๆ ที่แก้ปัญหากวนใจ",
     "hrefs": [
       "/apps/opencode-go/",
-      "/chiaki-ngx/",
       "/games/lane-man/",
       "/games/tuk-888/",
-      "/inkbound/",
-      "/open-mtp-client/",
+      "/th/chiaki-ngx/",
+      "/th/inkbound/",
+      "/th/open-mtp-client/",
       "https://github.com/kidpeterpan",
       "https://github.com/kidpeterpan/chiaki-ngx/releases/latest",
       "https://github.com/kidpeterpan/open-mtp-client/releases/latest",
@@ -15,19 +15,19 @@
     ]
   },
   "/404.html": {
-    "h1": "Page not found",
+    "h1": "ไม่พบหน้านี้",
     "hrefs": [
       "/",
-      "/inkbound/",
-      "/open-mtp-client/"
+      "/th/inkbound/",
+      "/th/open-mtp-client/"
     ]
   },
   "/apps/": {
     "h1": "Mini apps",
     "hrefs": [
-      "/",
       "/apps/mortgage/",
-      "/apps/opencode-go/"
+      "/apps/opencode-go/",
+      "/en/"
     ]
   },
   "/apps/mortgage/": {
@@ -54,6 +54,60 @@
       "https://github.com/kidpeterpan/chiaki-ngx/releases/latest"
     ]
   },
+  "/en/": {
+    "h1": "Small apps that fix annoying problems.",
+    "hrefs": [
+      "/apps/opencode-go/",
+      "/chiaki-ngx/",
+      "/games/lane-man/",
+      "/games/tuk-888/",
+      "/inkbound/",
+      "/open-mtp-client/",
+      "https://github.com/kidpeterpan",
+      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest",
+      "https://github.com/kidpeterpan/open-mtp-client/releases/latest",
+      "https://obsidian.md/plugins?id=inkbound"
+    ]
+  },
+  "/en/404.html": {
+    "h1": "Page not found",
+    "hrefs": [
+      "/en/",
+      "/inkbound/",
+      "/open-mtp-client/"
+    ]
+  },
+  "/games/": {
+    "h1": "Games",
+    "hrefs": [
+      "/en/",
+      "/games/lane-man/",
+      "/games/tuk-888/"
+    ]
+  },
+  "/games/lane-man/": {
+    "h1": "LANE MAN",
+    "hrefs": [
+      "/games/",
+      "/games/lane-man/play/"
+    ]
+  },
+  "/games/lane-man/play/": {
+    "h1": "",
+    "hrefs": []
+  },
+  "/games/tuk-888/": {
+    "h1": "Tuk-Tuk 888",
+    "hrefs": [
+      "/games/",
+      "/games/tuk-888/play/",
+      "https://www.openstreetmap.org/copyright"
+    ]
+  },
+  "/games/tuk-888/play/": {
+    "h1": "",
+    "hrefs": []
+  },
   "/inkbound/": {
     "h1": "Inkbound",
     "hrefs": [
@@ -63,128 +117,6 @@
       "https://github.com/kidpeterpan/inkbound/issues",
       "https://github.com/kidpeterpan/inkbound/releases/latest",
       "https://obsidian.md/plugins?id=inkbound"
-    ]
-  },
-  "/open-mtp-client/": {
-    "h1": "open-mtp-client",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://github.com/kidpeterpan/open-mtp-client",
-      "https://github.com/kidpeterpan/open-mtp-client#build-from-source",
-      "https://github.com/kidpeterpan/open-mtp-client/issues",
-      "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
-    ]
-  },
-  "/th/": {
-    "h1": "แอปเล็ก ๆ ที่แก้ปัญหากวนใจ",
-    "hrefs": [
-      "/apps/opencode-go/",
-      "/games/lane-man/",
-      "/games/tuk-888/",
-      "/th/chiaki-ngx/",
-      "/th/inkbound/",
-      "/th/open-mtp-client/",
-      "https://github.com/kidpeterpan",
-      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest",
-      "https://github.com/kidpeterpan/open-mtp-client/releases/latest",
-      "https://obsidian.md/plugins?id=inkbound"
-    ]
-  },
-  "/th/404.html": {
-    "h1": "ไม่พบหน้านี้",
-    "hrefs": [
-      "/th/",
-      "/th/inkbound/",
-      "/th/open-mtp-client/"
-    ]
-  },
-  "/th/chiaki-ngx/": {
-    "h1": "chiaki-ngx",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://developers.google.com/chromeos/app-development/news/frictionless-pdf-accessibility-with-ml-and-ocr",
-      "https://github.com/kidpeterpan/chiaki-ngx",
-      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/MACOS.md",
-      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/STEAMDECK.md",
-      "https://github.com/kidpeterpan/chiaki-ngx/issues",
-      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest"
-    ]
-  },
-  "/th/inkbound/": {
-    "h1": "Inkbound",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://github.com/kidpeterpan/inkbound",
-      "https://github.com/kidpeterpan/inkbound#readme",
-      "https://github.com/kidpeterpan/inkbound/issues",
-      "https://github.com/kidpeterpan/inkbound/releases/latest",
-      "https://obsidian.md/plugins?id=inkbound"
-    ]
-  },
-  "/th/open-mtp-client/": {
-    "h1": "open-mtp-client",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://github.com/kidpeterpan/open-mtp-client",
-      "https://github.com/kidpeterpan/open-mtp-client#build-from-source",
-      "https://github.com/kidpeterpan/open-mtp-client/issues",
-      "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
-    ]
-  },
-  "/zh-cn/": {
-    "h1": "解决烦心小事的小应用。",
-    "hrefs": [
-      "/apps/opencode-go/",
-      "/games/lane-man/",
-      "/games/tuk-888/",
-      "/zh-cn/chiaki-ngx/",
-      "/zh-cn/inkbound/",
-      "/zh-cn/open-mtp-client/",
-      "https://github.com/kidpeterpan",
-      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest",
-      "https://github.com/kidpeterpan/open-mtp-client/releases/latest",
-      "https://obsidian.md/plugins?id=inkbound"
-    ]
-  },
-  "/zh-cn/404.html": {
-    "h1": "找不到页面",
-    "hrefs": [
-      "/zh-cn/",
-      "/zh-cn/inkbound/",
-      "/zh-cn/open-mtp-client/"
-    ]
-  },
-  "/zh-cn/chiaki-ngx/": {
-    "h1": "chiaki-ngx",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://developers.google.com/chromeos/app-development/news/frictionless-pdf-accessibility-with-ml-and-ocr",
-      "https://github.com/kidpeterpan/chiaki-ngx",
-      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/MACOS.md",
-      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/STEAMDECK.md",
-      "https://github.com/kidpeterpan/chiaki-ngx/issues",
-      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest"
-    ]
-  },
-  "/zh-cn/inkbound/": {
-    "h1": "Inkbound",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://github.com/kidpeterpan/inkbound",
-      "https://github.com/kidpeterpan/inkbound#readme",
-      "https://github.com/kidpeterpan/inkbound/issues",
-      "https://github.com/kidpeterpan/inkbound/releases/latest",
-      "https://obsidian.md/plugins?id=inkbound"
-    ]
-  },
-  "/zh-cn/open-mtp-client/": {
-    "h1": "open-mtp-client",
-    "hrefs": [
-      "https://buymeacoffee.com/kidpeterpan",
-      "https://github.com/kidpeterpan/open-mtp-client",
-      "https://github.com/kidpeterpan/open-mtp-client#build-from-source",
-      "https://github.com/kidpeterpan/open-mtp-client/issues",
-      "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
     ]
   },
   "/ja/": {
@@ -299,35 +231,103 @@
       "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
     ]
   },
-  "/games/": {
-    "h1": "Games",
+  "/open-mtp-client/": {
+    "h1": "open-mtp-client",
     "hrefs": [
-      "/",
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://github.com/kidpeterpan/open-mtp-client",
+      "https://github.com/kidpeterpan/open-mtp-client#build-from-source",
+      "https://github.com/kidpeterpan/open-mtp-client/issues",
+      "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
+    ]
+  },
+  "/th/chiaki-ngx/": {
+    "h1": "chiaki-ngx",
+    "hrefs": [
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://developers.google.com/chromeos/app-development/news/frictionless-pdf-accessibility-with-ml-and-ocr",
+      "https://github.com/kidpeterpan/chiaki-ngx",
+      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/MACOS.md",
+      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/STEAMDECK.md",
+      "https://github.com/kidpeterpan/chiaki-ngx/issues",
+      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest"
+    ]
+  },
+  "/th/inkbound/": {
+    "h1": "Inkbound",
+    "hrefs": [
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://github.com/kidpeterpan/inkbound",
+      "https://github.com/kidpeterpan/inkbound#readme",
+      "https://github.com/kidpeterpan/inkbound/issues",
+      "https://github.com/kidpeterpan/inkbound/releases/latest",
+      "https://obsidian.md/plugins?id=inkbound"
+    ]
+  },
+  "/th/open-mtp-client/": {
+    "h1": "open-mtp-client",
+    "hrefs": [
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://github.com/kidpeterpan/open-mtp-client",
+      "https://github.com/kidpeterpan/open-mtp-client#build-from-source",
+      "https://github.com/kidpeterpan/open-mtp-client/issues",
+      "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
+    ]
+  },
+  "/zh-cn/": {
+    "h1": "解决烦心小事的小应用。",
+    "hrefs": [
+      "/apps/opencode-go/",
       "/games/lane-man/",
-      "/games/tuk-888/"
+      "/games/tuk-888/",
+      "/zh-cn/chiaki-ngx/",
+      "/zh-cn/inkbound/",
+      "/zh-cn/open-mtp-client/",
+      "https://github.com/kidpeterpan",
+      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest",
+      "https://github.com/kidpeterpan/open-mtp-client/releases/latest",
+      "https://obsidian.md/plugins?id=inkbound"
     ]
   },
-  "/games/tuk-888/": {
-    "h1": "Tuk-Tuk 888",
+  "/zh-cn/404.html": {
+    "h1": "找不到页面",
     "hrefs": [
-      "/games/",
-      "/games/tuk-888/play/",
-      "https://www.openstreetmap.org/copyright"
+      "/zh-cn/",
+      "/zh-cn/inkbound/",
+      "/zh-cn/open-mtp-client/"
     ]
   },
-  "/games/tuk-888/play/": {
-    "h1": "",
-    "hrefs": []
-  },
-  "/games/lane-man/": {
-    "h1": "LANE MAN",
+  "/zh-cn/chiaki-ngx/": {
+    "h1": "chiaki-ngx",
     "hrefs": [
-      "/games/",
-      "/games/lane-man/play/"
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://developers.google.com/chromeos/app-development/news/frictionless-pdf-accessibility-with-ml-and-ocr",
+      "https://github.com/kidpeterpan/chiaki-ngx",
+      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/MACOS.md",
+      "https://github.com/kidpeterpan/chiaki-ngx/blob/main/docs/translator/STEAMDECK.md",
+      "https://github.com/kidpeterpan/chiaki-ngx/issues",
+      "https://github.com/kidpeterpan/chiaki-ngx/releases/latest"
     ]
   },
-  "/games/lane-man/play/": {
-    "h1": "",
-    "hrefs": []
+  "/zh-cn/inkbound/": {
+    "h1": "Inkbound",
+    "hrefs": [
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://github.com/kidpeterpan/inkbound",
+      "https://github.com/kidpeterpan/inkbound#readme",
+      "https://github.com/kidpeterpan/inkbound/issues",
+      "https://github.com/kidpeterpan/inkbound/releases/latest",
+      "https://obsidian.md/plugins?id=inkbound"
+    ]
+  },
+  "/zh-cn/open-mtp-client/": {
+    "h1": "open-mtp-client",
+    "hrefs": [
+      "https://buymeacoffee.com/kidpeterpan",
+      "https://github.com/kidpeterpan/open-mtp-client",
+      "https://github.com/kidpeterpan/open-mtp-client#build-from-source",
+      "https://github.com/kidpeterpan/open-mtp-client/issues",
+      "https://github.com/kidpeterpan/open-mtp-client/releases/latest"
+    ]
   }
 }

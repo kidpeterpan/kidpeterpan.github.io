@@ -1,0 +1,8 @@
+{{- /*
+  The English site. Its files hold the facts that every translation shares (version, links,
+  order ...) and the pages that exist only in English (mini apps, games). The default site is
+  Thai, so hugo.Sites.Default does not have them.
+*/ -}}
+{{- $english := "" -}}
+{{- range where hugo.Sites "Language.Lang" "en" }}{{ $english = . }}{{ end -}}
+{{- return $english -}}
